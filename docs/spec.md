@@ -6,7 +6,7 @@ This is the single design the team implements. Tickets in [plan.md](plan.md) com
 
 ## TL;DR
 
-We build a pipeline that tells the operations team of Disneyland Paris which rides are congested now, which are down, and which will be congested in 30 minutes. It reads public waiting times from the [ThemeParks.wiki API](https://api.themeparks.wiki/docs/v1/) every minute and shows the answers on one Grafana dashboard. It uses the tools from class: NiFi, Kafka, MinIO, Spark Structured Streaming, Spark ML, GraphFrames, ClickHouse and Grafana, all running in OSBDET.
+We build a pipeline that tells the operations team of Disneyland Paris which rides are congested now, which are down, and which will be congested in 30 minutes, by ride and by park zone. It reads public waiting times from the [ThemeParks.wiki API](https://api.themeparks.wiki/docs/v1/) every minute and shows the answers on one Grafana dashboard. It uses the tools from class: NiFi, Kafka, MinIO, Spark Structured Streaming, Spark ML, GraphFrames, ClickHouse and Grafana, all running in OSBDET.
 
 ## Problem
 
@@ -19,7 +19,6 @@ The project succeeds when an operations manager can answer these from one dashbo
 1. Which rides and park zones are congested now, compared with their normal level for that hour?
 2. Which rides are down or closed, and for how long?
 3. Which rides will cross their congestion level in the next 30 minutes?
-4. When a ride goes down, which nearby rides absorb its visitors?
 
 Success criteria:
 
@@ -33,6 +32,7 @@ Success criteria:
 | --- | --- |
 | Parks | Disneyland Park and Disney Adventure World (Disneyland Paris). Same time zone as us, so live data flows while we work. |
 | Congested ride | Its 5-minute average standby wait is above its own 90th percentile for that hour of the day. |
+| Zone | Group of rides close to each other, found by the graph from the API coordinates (see below). Named by hand from the park map. |
 | Congested zone | Share of the zone's operating rides that are congested. |
 | Down | Status `DOWN` during park opening hours. `CLOSED` and `REFURBISHMENT` are reported separately. A ride closed at night is not an incident. |
 | Spike | A sudden increase of the standby wait within one 5-minute window (threshold set in ticket B4). |
@@ -48,14 +48,17 @@ The pipeline follows the five stages from class. See [architecture.md](architect
 4. **Processing.**
     - Spark Structured Streaming computes 5-minute averages per ride, updated every minute, and flags congestion, spikes and downtime.
     - Spark ML learns from history to forecast each ride's wait 30 minutes ahead. The streaming job loads the saved model and scores every update.
-    - GraphFrames links rides that are close to each other on the park map and measures how their queues change when a neighbour goes down.
+    - GraphFrames links rides that are close to each other, using only the coordinates the API gives. The graph has three uses:
+        - **Zones (question 1):** groups of connected rides become the park zones for the dashboard.
+        - **Forecast (question 3):** the average wait of a ride's neighbours is an input of the model.
+        - **Downtime context (question 2):** how the waits of neighbouring rides change when a ride goes down.
 5. **Serving.** Results go to ClickHouse. Grafana reads ClickHouse and shows one panel per business question, plus alerts.
 
 ### Data we have
 
 - **History:** the API keeps 7 days without a key (in practice 6 full days were available) and 30 days with a free key. The repo already holds the days we could download in [`data/backfill/`](../data/backfill/). Ticket S2 extends it to 30 days with the key.
 - **Our own recording:** from ticket S1 on, we save every live response, so the training data keeps growing until submission.
-- **Ride map:** the API gives coordinates for all 51 rides of the two parks, but no zone. We add zones by hand ([`fixtures/rides_zones.csv`](../fixtures/rides_zones.csv)).
+- **Ride map:** the API gives coordinates for all 51 rides of the two parks, but no zone. The graph groups them into zones ([`fixtures/rides_zones.csv`](../fixtures/rides_zones.csv)).
 
 ### How we work in parallel
 
@@ -64,7 +67,7 @@ Every component talks to the others through fixed **contracts** in [`docs/contra
 ### Out of scope
 
 - Visitor headcount: the API gives waiting times, not people counts.
-- Walking paths from OpenStreetMap: the graph uses straight-line distance between rides.
+- OpenStreetMap or any other map source: the graph uses only the API coordinates and straight-line distance.
 - The WebSocket feed: it needs a key, and polling every minute is enough.
 - Commercial use or re-publishing the API data.
 
@@ -81,7 +84,7 @@ Every component talks to the others through fixed **contracts** in [`docs/contra
 
 **The project is done when** (internal date 15 January, official deadline 24 January 2027):
 
-- An operations manager can answer the four business questions from the Grafana screen.
+- An operations manager can answer the three business questions from the Grafana screen.
 - The pipeline ran end to end for a full park day, and a recorded day can be replayed for the demo.
 - The deliverables from the brief are submitted: notebook, slide deck (PDF), team video of 10 minutes at most, individual videos, and the 1-page roles PDF.
 
@@ -95,7 +98,7 @@ Every component talks to the others through fixed **contracts** in [`docs/contra
 | A laptop stops and we lose live data | One collector runs on a machine that stays on; history fills gaps a few days later |
 | OSBDET cannot run all services together | Checked in ticket S3; train the model separately from the live run |
 | ClickHouse is not available in OSBDET | Fall back to MariaDB, as in lab 8.2, with the same tables |
-| We fall behind | Cut in this order: tree model, zone view, then graph |
+| We fall behind | Cut in this order: tree model, neighbour-wait input of the model, downtime context. Zones stay. |
 
 ## API facts
 

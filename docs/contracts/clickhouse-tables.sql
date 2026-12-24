@@ -68,7 +68,7 @@ CREATE TABLE IF NOT EXISTS themepark.ride_p90
 ENGINE = ReplacingMergeTree
 ORDER BY (park_slug, ride_id, hour_local);
 
--- One row per (downed ride, neighbour) pair and downtime event. Business question 4.
+-- One row per (downed ride, neighbour) pair and downtime event. Context for business question 2 (ticket D2).
 CREATE TABLE IF NOT EXISTS themepark.ride_spillover
 (
     park_slug               String,

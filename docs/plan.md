@@ -11,7 +11,7 @@ Without a key the API keeps only the last days of history. Every day we wait, th
 | Dates | Stage | Check-in |
 | --- | --- | --- |
 | 23–24 Dec | Data collection starts, contracts reviewed (S1, S2, C0) | |
-| 26–30 Dec | Ingestion, environment check, ride map, ClickHouse tables, replay tool | 30 Dec |
+| 26–30 Dec | Ingestion, environment check, graph and zones, ClickHouse tables, replay tool | 30 Dec |
 | 28 Dec – 4 Jan | History preparation, baseline, streaming windows | 4 Jan |
 | 4–8 Jan | Flags, forecast model, graph, dashboard, alerts | 8 Jan: **no new features after this** |
 | 9–12 Jan | End-to-end test, restart test, demo replay | |
@@ -26,7 +26,7 @@ Holidays (24–26 Dec, 31 Dec – 1 Jan, 6 Jan) are kept light.
 | A. Ingestion and storage | NiFi, Kafka, MinIO | to assign |
 | B. Streaming and serving | Spark Structured Streaming, ClickHouse, integration tests | to assign |
 | C. History and forecast | Spark ML | to assign |
-| D. Graph and dashboard | GraphFrames, Grafana, ride map | to assign |
+| D. Graph and dashboard | GraphFrames, zones, Grafana | to assign |
 | R. Report | Slides, videos, roles PDF | everyone, one coordinator |
 
 ## Tickets
@@ -41,7 +41,6 @@ Holidays (24–26 Dec, 31 Dec – 1 Jan, 6 Jan) are kept light.
 | S3 | Check that all services run together in OSBDET (ClickHouse included) | B | none | 27 Dec |
 | A1 | NiFi flow: live data every minute, one message per ride, to Kafka | A | C0 | 30 Dec |
 | A2 | NiFi flow: history and opening hours into MinIO | A | C0 | 30 Dec |
-| A3 | Ride map: assign each ride to its park zone | D | C0 | 30 Dec |
 | B1 | Replay tool: send a recorded day into Kafka at a chosen speed | B | C0 | 30 Dec |
 | B2 | ClickHouse tables and a first write from Spark | B | C0 | 30 Dec |
 | B3 | Streaming job: 5-minute averages per ride, updated every minute | B | C0 | 4 Jan |
@@ -49,12 +48,13 @@ Holidays (24–26 Dec, 31 Dec – 1 Jan, 6 Jan) are kept light.
 | C1 | Turn history into one row per ride per minute (opening hours only) | C | C0 | 2 Jan |
 | C2 | Normal level per ride and hour (90th percentile) | C | C0 | 3 Jan |
 | C3 | Simple-guess baseline error (wait in 30 min = wait now) | C | C0 | 3 Jan |
-| C4 | Train and save the 30-minute forecast model | C | C0 | 8 Jan |
+| C4 | Train and save the 30-minute forecast model (add neighbours' average wait once D1 is merged) | C | C0 | 8 Jan |
 | C5 | Use the saved model in the streaming job | C+B | B3, C4 | 8 Jan |
-| D1 | Nearby rides graph and queue spill-over during downtime | D | C0 | 8 Jan |
-| D2 | Grafana dashboard: one panel per business question | D | C0 | 6 Jan |
-| D3 | Grafana alerts for spikes and downtime | D | C0 | 8 Jan |
-| E1 | Full park day end to end, measure dashboard delay | B | B3, B4, C5, D2 | 10 Jan |
+| D1 | Nearby rides graph and park zones (fills the `zone` column) | D | C0 | 30 Dec |
+| D2 | Downtime context: neighbours' waits before and during a ride's downtime | D | C0 | 8 Jan |
+| D3 | Grafana dashboard: one panel per business question | D | C0 | 6 Jan |
+| D4 | Grafana alerts for spikes and downtime | D | C0 | 8 Jan |
+| E1 | Full park day end to end, measure dashboard delay | B | B3, B4, C5, D3 | 10 Jan |
 | E2 | Stop and restart the streaming job, check it recovers | B | B3 | 11 Jan |
 | E3 | Demo: replay a recorded day through the whole pipeline | B | B1, E1 | 12 Jan |
 | R1 | Slide deck (PDF) | all | none | 14 Jan |
@@ -64,4 +64,4 @@ Holidays (24–26 Dec, 31 Dec – 1 Jan, 6 Jan) are kept light.
 
 ## If we fall behind
 
-Cut in this order: tree model (keep linear regression), zone view, then graph.
+Cut in this order: tree model (keep linear regression), neighbours' wait in the model, downtime context (D2). Zones stay: the dashboard needs them.
