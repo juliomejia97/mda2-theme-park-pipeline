@@ -31,7 +31,7 @@ Holidays (24–26 Dec, 31 Dec – 1 Jan, 6 Jan) are kept light.
 
 ## Tickets
 
-"Needs" lists the tickets that must be merged first. Almost every ticket only needs C0: it uses the [contracts](contracts/) and [sample data](../fixtures/), not the work of another ticket.
+Each ticket is an issue on the [Project board](https://github.com/users/juliomejia97/projects/3) ([all issues](https://github.com/juliomejia97/mda2-theme-park-pipeline/issues)). "Needs" lists the tickets that must be merged first; on GitHub they show as "blocked by". Almost every ticket only needs C0: it uses the [contracts](contracts/) and [sample data](../fixtures/), not the work of another ticket.
 
 | ID | Ticket | WS | Needs | Due |
 | --- | --- | --- | --- | --- |

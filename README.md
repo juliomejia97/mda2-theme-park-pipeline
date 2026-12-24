@@ -20,7 +20,7 @@ We help the operations team of Disneyland Paris see which rides are congested no
 
 ## How to take a ticket
 
-1. Open the [Project board](https://github.com/users/juliomejia97/projects) and pick a ticket in **Todo** from your workstream. If the issue shows "Blocked", it needs another ticket first.
+1. Open the [Project board](https://github.com/users/juliomejia97/projects/3) and pick a ticket in **Todo** from your workstream. If the issue shows "Blocked", it needs another ticket first.
 2. Assign it to yourself and move it to **In progress**.
 3. Create a branch from `main`: `<ticket-id>-short-name`, for example `a1-nifi-live-flow`.
 4. Build it using the [contracts](docs/contracts/) and the [sample data](fixtures/).
