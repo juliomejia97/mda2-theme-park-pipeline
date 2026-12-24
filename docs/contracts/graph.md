@@ -9,4 +9,4 @@ Owner: workstream D (tickets D1, D2). Uses only data from the API: ride coordina
 - **Why not `connectedComponents()`:** the lands touch each other, so at 150 m all 38 rides of Disneyland Park form one single component.
 - **Quick check done on 23 Dec 2026** (plain Python, same rule as GraphFrames label propagation, 150 m): Disneyland Park splits into 5 groups. Discoveryland (8 rides) and Main Street (4) come out as on the map; Frontierland splits in two; Fantasyland and Adventureland come out together (20 rides) and need a manual split or a lower distance.
 - **Neighbours' wait (C4):** for each ride and minute, the average standby wait of its neighbours (rides joined by an edge).
-- **Downtime context (D2):** table `themepark.ride_spillover` in [clickhouse-tables.sql](clickhouse-tables.sql): for each downtime of a ride, the average wait of each neighbour in the 30 minutes before and during the downtime.
+- **Downtime context (D2):** for each downtime of a ride, the average wait of each neighbour in the 30 minutes before and during the downtime, stored in ClickHouse ([clickhouse.md](clickhouse.md), table designed in B0).
