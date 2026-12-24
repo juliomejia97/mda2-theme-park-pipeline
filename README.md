@@ -4,7 +4,7 @@ MDA II group project, IE University. Deadline: 24 January 2027 (internal: 15 Jan
 
 ## Project description
 
-We help the operations team of Disneyland Paris see which rides are congested now, which are down, which will be congested in 30 minutes, and where visitors go when a ride breaks down. Public waiting times from the [ThemeParks.wiki API](https://api.themeparks.wiki/docs/v1/) flow every minute through NiFi, Kafka, Spark (Structured Streaming, ML and GraphFrames) and ClickHouse into a Grafana dashboard, all in the OSBDET virtual machine.
+We help the operations team of Disneyland Paris see which rides are congested now, which are down, which will be congested in 30 minutes, by ride and by park zone. Public waiting times from the [ThemeParks.wiki API](https://api.themeparks.wiki/docs/v1/) flow every minute through NiFi, Kafka, Spark (Structured Streaming, ML and GraphFrames) and ClickHouse into a Grafana dashboard, all in the OSBDET virtual machine.
 
 ![Pipeline](docs/img/architecture.png)
 
@@ -39,7 +39,7 @@ We help the operations team of Disneyland Paris see which rides are congested no
 4. **Start ingestion:** import the NiFi flows from [nifi/](nifi/). _Tickets A1, A2_.
 5. **Prepare history and train the model:** run the notebooks in [notebooks/](notebooks/). _Tickets C1 to C4_.
 6. **Start the streaming job:** _tickets B3, B4, C5_.
-7. **Open the dashboard:** import [grafana/](grafana/). _Tickets D2, D3_.
+7. **Open the dashboard:** import [grafana/](grafana/). _Tickets D3, D4_.
 8. **Demo without a live park:** replay a recorded day. _Ticket B1, E3_.
 
 ## Repository layout

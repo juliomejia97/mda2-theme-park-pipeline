@@ -14,7 +14,7 @@ A dark version is in [img/architecture-dark.png](img/architecture-dark.png). The
 
 **3. Storage.** Apache Kafka keeps the live messages in order, so Spark can read them as a stream. MinIO keeps files: raw API answers, the cleaned history, the ride map and the trained model.
 
-**4. Processing.** Spark Structured Streaming reads Kafka and computes, every minute, the average wait of the last 5 minutes for each ride. It flags rides that are congested, spiking or down. Spark ML learns from history how waits evolve and forecasts each ride's wait 30 minutes ahead; the streaming job loads that model and scores every update. GraphFrames connects rides that are close on the park map and shows where queues grow when a neighbour goes down.
+**4. Processing.** Spark Structured Streaming reads Kafka and computes, every minute, the average wait of the last 5 minutes for each ride. It flags rides that are congested, spiking or down. Spark ML learns from history how waits evolve and forecasts each ride's wait 30 minutes ahead; the streaming job loads that model and scores every update. GraphFrames connects rides that are close to each other, using the API coordinates: connected groups become the park zones, the neighbours' average wait feeds the forecast, and it shows how nearby queues change when a ride goes down.
 
 **5. Serving.** ClickHouse stores the results in tables that are fast to query. Grafana reads those tables and shows the operations dashboard, with one panel per business question and alerts for spikes and downtime.
 
