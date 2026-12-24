@@ -1,0 +1,1151 @@
+{
+  "id": "ca888437-ebb4-4d50-aed2-d227f7096968",
+  "name": "Disney Adventure World",
+  "entityType": "PARK",
+  "timezone": "Europe/Paris",
+  "liveData": [
+    {
+      "id": "0f5cce1d-69ed-4fad-9505-a1914dd150cb",
+      "name": "Mickey and the Magician",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2YS08",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T13:30:00+01:00",
+          "startTime": "2026-12-24T13:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T14:35:00+01:00",
+          "startTime": "2026-12-24T14:05:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:40:00+01:00",
+          "startTime": "2026-12-24T15:10:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T17:55:00+01:00",
+          "startTime": "2026-12-24T17:25:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T19:00:00+01:00",
+          "startTime": "2026-12-24T18:30:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:49.867Z"
+    },
+    {
+      "id": "15bad9c3-8378-4ac5-ab90-2f8d0ee09d26",
+      "name": "RC Racer",
+      "entityType": "ATTRACTION",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2XA06",
+      "queue": {
+        "STANDBY": {
+          "waitTime": null
+        },
+        "SINGLE_RIDER": {
+          "waitTime": null
+        }
+      },
+      "status": "CLOSED",
+      "lastUpdated": "2026-12-23T21:01:43.142Z"
+    },
+    {
+      "id": "25556e4e-aa6c-41ff-b196-29967362345e",
+      "name": "Raiponce Tangled Spin",
+      "entityType": "ATTRACTION",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2DA00",
+      "queue": {
+        "STANDBY": {
+          "waitTime": null
+        },
+        "PAID_RETURN_TIME": {
+          "price": {
+            "amount": 500,
+            "currency": "EUR",
+            "formatted": "5,00 €"
+          },
+          "state": "AVAILABLE",
+          "returnEnd": "2026-12-24T10:00:00+01:00",
+          "returnStart": "2026-12-24T09:00:00+01:00"
+        }
+      },
+      "status": "CLOSED",
+      "lastUpdated": "2026-12-23T23:00:48.821Z"
+    },
+    {
+      "id": "27cafc7d-b0dc-4531-98e0-9fe2ab675ef5",
+      "name": "Doctor Strange: Mystery of the Mystics!",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2GS63",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T18:55:00+01:00",
+          "startTime": "2026-12-24T18:55:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.144Z"
+    },
+    {
+      "id": "2c51b641-2398-4833-8e1a-346fd7fe09db",
+      "name": "Disney Cascade of Lights",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2DS00",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T22:10:00+01:00",
+          "startTime": "2026-12-24T21:50:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:49.992Z"
+    },
+    {
+      "id": "337bce77-57bd-49c7-83d7-662f16c162ea",
+      "name": "Slinky® Dog Zigzag Spin",
+      "entityType": "ATTRACTION",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2XA08",
+      "queue": {
+        "STANDBY": {
+          "waitTime": null
+        }
+      },
+      "status": "CLOSED",
+      "lastUpdated": "2026-12-23T21:01:43.169Z"
+    },
+    {
+      "id": "37588b4a-f847-4fb1-a6c0-6fabd2aa5cba",
+      "name": "The Regal View Lounge",
+      "entityType": "RESTAURANT",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2DR01",
+      "status": "CLOSED",
+      "operatingHours": [
+        {
+          "type": "OPERATING",
+          "endTime": "2026-12-24T23:30:00+01:00",
+          "startTime": "2026-12-24T12:00:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.577Z"
+    },
+    {
+      "id": "3bb5835c-915c-4251-9201-0f03fe77befb",
+      "name": "Avengers Assemble: Rise of Doom",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2GS83",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T21:00:00+01:00",
+          "startTime": "2026-12-24T21:00:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.101Z"
+    },
+    {
+      "id": "3bdddd5f-6ec1-4143-a915-2e95b2fa275f",
+      "name": "Animation Academy",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2GS54",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T10:30:00+01:00",
+          "startTime": "2026-12-24T10:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:00:00+01:00",
+          "startTime": "2026-12-24T11:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:30:00+01:00",
+          "startTime": "2026-12-24T11:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:00:00+01:00",
+          "startTime": "2026-12-24T12:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:30:00+01:00",
+          "startTime": "2026-12-24T12:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T13:00:00+01:00",
+          "startTime": "2026-12-24T13:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T13:30:00+01:00",
+          "startTime": "2026-12-24T13:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T14:00:00+01:00",
+          "startTime": "2026-12-24T14:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T14:30:00+01:00",
+          "startTime": "2026-12-24T14:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:00:00+01:00",
+          "startTime": "2026-12-24T15:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:30:00+01:00",
+          "startTime": "2026-12-24T15:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T16:00:00+01:00",
+          "startTime": "2026-12-24T16:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T16:30:00+01:00",
+          "startTime": "2026-12-24T16:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T17:00:00+01:00",
+          "startTime": "2026-12-24T17:00:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:49.912Z"
+    },
+    {
+      "id": "449a20d8-9bfd-4b2b-b437-38a279aa8d88",
+      "name": "Cars ROAD TRIP",
+      "entityType": "ATTRACTION",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2XA00",
+      "queue": {
+        "STANDBY": {
+          "waitTime": null
+        },
+        "PAID_RETURN_TIME": {
+          "price": {
+            "amount": 500,
+            "currency": "EUR",
+            "formatted": "5,00 €"
+          },
+          "state": "AVAILABLE",
+          "returnEnd": "2026-12-24T11:30:00+01:00",
+          "returnStart": "2026-12-24T10:30:00+01:00"
+        }
+      },
+      "status": "CLOSED",
+      "lastUpdated": "2026-12-23T23:00:49.409Z"
+    },
+    {
+      "id": "5f492609-5f79-4ca2-a3ca-39cdd0438739",
+      "name": "PYM Kitchen",
+      "entityType": "RESTAURANT",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2AR02",
+      "status": "CLOSED",
+      "operatingHours": [
+        {
+          "type": "OPERATING",
+          "endTime": "2026-12-24T21:00:00+01:00",
+          "startTime": "2026-12-24T11:30:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.481Z"
+    },
+    {
+      "id": "630e2675-f9fc-4984-ba83-03daf5fc89ed",
+      "name": "Frozen Ever After",
+      "entityType": "ATTRACTION",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2EA00",
+      "queue": {
+        "STANDBY": {
+          "waitTime": null
+        },
+        "SINGLE_RIDER": {
+          "waitTime": null
+        },
+        "PAID_RETURN_TIME": {
+          "price": {
+            "amount": 2300,
+            "currency": "EUR",
+            "formatted": "23,00 €"
+          },
+          "state": "AVAILABLE",
+          "returnEnd": "2026-12-24T09:45:00+01:00",
+          "returnStart": "2026-12-24T08:45:00+01:00"
+        }
+      },
+      "status": "CLOSED",
+      "lastUpdated": "2026-12-23T23:00:48.781Z"
+    },
+    {
+      "id": "652558c2-9f2d-488c-8e1b-57c284e3e836",
+      "name": "Reserved Viewing Area : Disney Cascade of Lights",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2RV00",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T22:10:00+01:00",
+          "startTime": "2026-12-24T21:50:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:49.901Z"
+    },
+    {
+      "id": "6528b0e3-0e49-44f8-a2ca-b135a4d267a4",
+      "name": "Bistrot Chez Rémy",
+      "entityType": "RESTAURANT",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2TR02",
+      "status": "CLOSED",
+      "operatingHours": [
+        {
+          "type": "OPERATING",
+          "endTime": "2026-12-24T21:00:00+01:00",
+          "startTime": "2026-12-24T11:30:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.373Z"
+    },
+    {
+      "id": "6d70e95a-12a4-4eae-ba41-82669245a536",
+      "name": "Meet Mickey",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2MG71",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T10:00:00+01:00",
+          "startTime": "2026-12-24T10:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T10:30:00+01:00",
+          "startTime": "2026-12-24T10:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:00:00+01:00",
+          "startTime": "2026-12-24T11:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:30:00+01:00",
+          "startTime": "2026-12-24T11:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:00:00+01:00",
+          "startTime": "2026-12-24T12:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:30:00+01:00",
+          "startTime": "2026-12-24T12:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T13:00:00+01:00",
+          "startTime": "2026-12-24T13:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T13:30:00+01:00",
+          "startTime": "2026-12-24T13:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T14:00:00+01:00",
+          "startTime": "2026-12-24T14:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T14:30:00+01:00",
+          "startTime": "2026-12-24T14:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:00:00+01:00",
+          "startTime": "2026-12-24T15:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:30:00+01:00",
+          "startTime": "2026-12-24T15:30:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:49.891Z"
+    },
+    {
+      "id": "72d20d9c-1f46-4866-b9b9-b428d0aaf6e8",
+      "name": "TOGETHER: a Pixar Musical Adventure",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2GS58",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:45:00+01:00",
+          "startTime": "2026-12-24T11:15:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:55:00+01:00",
+          "startTime": "2026-12-24T12:25:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T14:05:00+01:00",
+          "startTime": "2026-12-24T13:35:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T16:10:00+01:00",
+          "startTime": "2026-12-24T15:40:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T17:20:00+01:00",
+          "startTime": "2026-12-24T16:50:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.070Z"
+    },
+    {
+      "id": "73e1c590-ef8f-496c-bf6c-d7e7fde0c7df",
+      "name": "Ratatouille : L’Aventure Totalement Toquée de Rémy",
+      "entityType": "ATTRACTION",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2XA09",
+      "queue": {
+        "STANDBY": {
+          "waitTime": null
+        },
+        "SINGLE_RIDER": {
+          "waitTime": null
+        },
+        "PAID_RETURN_TIME": {
+          "price": {
+            "amount": 1800,
+            "currency": "EUR",
+            "formatted": "18,00 €"
+          },
+          "state": "AVAILABLE",
+          "returnEnd": "2026-12-24T09:45:00+01:00",
+          "returnStart": "2026-12-24T08:45:00+01:00"
+        }
+      },
+      "status": "CLOSED",
+      "lastUpdated": "2026-12-23T23:00:48.793Z"
+    },
+    {
+      "id": "7dae6b67-0da8-4cb6-8e6e-fb2c2f262a4d",
+      "name": "Stark Factory",
+      "entityType": "RESTAURANT",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2AR01",
+      "status": "CLOSED",
+      "operatingHours": [
+        {
+          "type": "OPERATING",
+          "endTime": "2026-12-24T21:30:00+01:00",
+          "startTime": "2026-12-24T11:00:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.519Z"
+    },
+    {
+      "id": "7e06d0ca-d0b2-46ab-a2c0-081ba2e4f6d5",
+      "name": "Meet a Toy Story Character",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2MG59",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T10:45:00+01:00",
+          "startTime": "2026-12-24T10:45:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:15:00+01:00",
+          "startTime": "2026-12-24T11:15:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:45:00+01:00",
+          "startTime": "2026-12-24T11:45:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:15:00+01:00",
+          "startTime": "2026-12-24T12:15:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:45:00+01:00",
+          "startTime": "2026-12-24T12:45:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:15:00+01:00",
+          "startTime": "2026-12-24T15:15:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:45:00+01:00",
+          "startTime": "2026-12-24T15:45:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:49.959Z"
+    },
+    {
+      "id": "80283731-cd16-42fe-860e-28c70de9e59c",
+      "name": "Super Diner",
+      "entityType": "RESTAURANT",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2AR03",
+      "status": "CLOSED",
+      "operatingHours": [
+        {
+          "type": "OPERATING",
+          "endTime": "2026-12-24T16:00:00+01:00",
+          "startTime": "2026-12-24T11:30:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.526Z"
+    },
+    {
+      "id": "812b20df-4a8e-4e98-a6ba-5e27e33ea156",
+      "name": "Meet Tigger",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2MG75",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T10:00:00+01:00",
+          "startTime": "2026-12-24T10:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T10:30:00+01:00",
+          "startTime": "2026-12-24T10:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:00:00+01:00",
+          "startTime": "2026-12-24T11:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:30:00+01:00",
+          "startTime": "2026-12-24T11:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:00:00+01:00",
+          "startTime": "2026-12-24T12:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T14:30:00+01:00",
+          "startTime": "2026-12-24T14:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:00:00+01:00",
+          "startTime": "2026-12-24T15:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:30:00+01:00",
+          "startTime": "2026-12-24T15:30:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.283Z"
+    },
+    {
+      "id": "8e229723-51c1-4668-b956-5bc45305acd9",
+      "name": "Les Tapis Volants - Flying Carpets Over Agrabah®",
+      "entityType": "ATTRACTION",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2XA05",
+      "queue": {
+        "STANDBY": {
+          "waitTime": null
+        }
+      },
+      "status": "CLOSED",
+      "lastUpdated": "2026-12-23T21:01:43.156Z"
+    },
+    {
+      "id": "943860c5-c931-4212-a387-9e5cd139179d",
+      "name": "Disney Princess Cavalcade",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2GS78",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T10:28:00+01:00",
+          "startTime": "2026-12-24T10:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:53:00+01:00",
+          "startTime": "2026-12-24T11:25:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T14:18:00+01:00",
+          "startTime": "2026-12-24T13:50:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:38:00+01:00",
+          "startTime": "2026-12-24T15:10:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.319Z"
+    },
+    {
+      "id": "9ee859db-2623-4ba3-8b40-ef32972cb8ee",
+      "name": "Nordic Crowns Tavern",
+      "entityType": "RESTAURANT",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2ER00",
+      "status": "CLOSED",
+      "operatingHours": [
+        {
+          "type": "OPERATING",
+          "endTime": "2026-12-24T21:30:00+01:00",
+          "startTime": "2026-12-24T11:00:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.471Z"
+    },
+    {
+      "id": "a10b25e2-3176-449a-a8a5-4119902887bb",
+      "name": "Toy Soldiers Parachute Drop",
+      "entityType": "ATTRACTION",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2XA07",
+      "queue": {
+        "STANDBY": {
+          "waitTime": null
+        },
+        "SINGLE_RIDER": {
+          "waitTime": null
+        }
+      },
+      "status": "CLOSED",
+      "lastUpdated": "2026-12-23T21:01:43.183Z"
+    },
+    {
+      "id": "cd486865-9d66-4860-8111-303b3f56c71f",
+      "name": "Minnie’s Dream Factory",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2GS33",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:25:00+01:00",
+          "startTime": "2026-12-24T12:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T13:25:00+01:00",
+          "startTime": "2026-12-24T13:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T14:25:00+01:00",
+          "startTime": "2026-12-24T14:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T16:45:00+01:00",
+          "startTime": "2026-12-24T16:20:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T17:45:00+01:00",
+          "startTime": "2026-12-24T17:20:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.253Z"
+    },
+    {
+      "id": "d2ec9363-a215-4904-b297-b66734ea9a00",
+      "name": "The Twilight Zone Tower of Terror",
+      "entityType": "ATTRACTION",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2ZA02",
+      "queue": {
+        "STANDBY": {
+          "waitTime": null
+        },
+        "PAID_RETURN_TIME": {
+          "price": {
+            "amount": 1600,
+            "currency": "EUR",
+            "formatted": "16,00 €"
+          },
+          "state": "AVAILABLE",
+          "returnEnd": "2026-12-24T10:00:00+01:00",
+          "returnStart": "2026-12-24T09:00:00+01:00"
+        }
+      },
+      "status": "CLOSED",
+      "lastUpdated": "2026-12-23T23:00:48.835Z"
+    },
+    {
+      "id": "d75b7092-0bf9-4a94-bef9-2c9979b8a889",
+      "name": "The Hollywood Gardens Restaurant",
+      "entityType": "RESTAURANT",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2FR00",
+      "status": "CLOSED",
+      "operatingHours": [
+        {
+          "type": "OPERATING",
+          "endTime": "2026-12-24T22:30:00+01:00",
+          "startTime": "2026-12-24T08:00:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.544Z"
+    },
+    {
+      "id": "d944b02c-12ce-4176-ac62-6a936f180b5c",
+      "name": "Cars Quatre Roues Rallye",
+      "entityType": "ATTRACTION",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2XA02",
+      "queue": {
+        "STANDBY": {
+          "waitTime": null
+        }
+      },
+      "status": "CLOSED",
+      "lastUpdated": "2026-12-23T21:01:43.002Z"
+    },
+    {
+      "id": "f0d4b531-e291-471b-9527-00410c2bbd65",
+      "name": "Crush's Coaster",
+      "entityType": "ATTRACTION",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2XA03",
+      "queue": {
+        "STANDBY": {
+          "waitTime": null
+        },
+        "SINGLE_RIDER": {
+          "waitTime": null
+        }
+      },
+      "status": "CLOSED",
+      "lastUpdated": "2026-09-06T20:21:28.261Z"
+    },
+    {
+      "id": "f2a48cc2-4dc3-47fd-9992-0c30eeba24f0",
+      "name": "Stitch Live!",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2YS03",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T10:30:00+01:00",
+          "startTime": "2026-12-24T10:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T10:50:00+01:00",
+          "startTime": "2026-12-24T10:50:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:10:00+01:00",
+          "startTime": "2026-12-24T11:10:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:30:00+01:00",
+          "startTime": "2026-12-24T11:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:50:00+01:00",
+          "startTime": "2026-12-24T11:50:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:10:00+01:00",
+          "startTime": "2026-12-24T12:10:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:30:00+01:00",
+          "startTime": "2026-12-24T12:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:50:00+01:00",
+          "startTime": "2026-12-24T12:50:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T13:10:00+01:00",
+          "startTime": "2026-12-24T13:10:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T13:30:00+01:00",
+          "startTime": "2026-12-24T13:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T13:50:00+01:00",
+          "startTime": "2026-12-24T13:50:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T14:10:00+01:00",
+          "startTime": "2026-12-24T14:10:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T14:30:00+01:00",
+          "startTime": "2026-12-24T14:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T14:50:00+01:00",
+          "startTime": "2026-12-24T14:50:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:10:00+01:00",
+          "startTime": "2026-12-24T15:10:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:30:00+01:00",
+          "startTime": "2026-12-24T15:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:50:00+01:00",
+          "startTime": "2026-12-24T15:50:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T16:10:00+01:00",
+          "startTime": "2026-12-24T16:10:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T16:30:00+01:00",
+          "startTime": "2026-12-24T16:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T16:50:00+01:00",
+          "startTime": "2026-12-24T16:50:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T17:10:00+01:00",
+          "startTime": "2026-12-24T17:10:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T17:30:00+01:00",
+          "startTime": "2026-12-24T17:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T17:50:00+01:00",
+          "startTime": "2026-12-24T17:50:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T18:10:00+01:00",
+          "startTime": "2026-12-24T18:10:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.294Z"
+    },
+    {
+      "id": "f636057b-8a08-4a39-a49b-c52c91c9d87b",
+      "name": "Goofy's Imaginary Orchestra",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2GS81",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T09:47:00+01:00",
+          "startTime": "2026-12-24T09:40:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T10:52:00+01:00",
+          "startTime": "2026-12-24T10:45:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T14:32:00+01:00",
+          "startTime": "2026-12-24T14:25:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:52:00+01:00",
+          "startTime": "2026-12-24T15:45:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.306Z"
+    },
+    {
+      "id": "f710814b-232d-4469-aad7-d98b328a15b7",
+      "name": "Spider-Man W.E.B. Adventure",
+      "entityType": "ATTRACTION",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2AC02",
+      "queue": {
+        "STANDBY": {
+          "waitTime": null
+        },
+        "SINGLE_RIDER": {
+          "waitTime": null
+        },
+        "PAID_RETURN_TIME": {
+          "price": {
+            "amount": 1800,
+            "currency": "EUR",
+            "formatted": "18,00 €"
+          },
+          "state": "AVAILABLE",
+          "returnEnd": "2026-12-24T09:45:00+01:00",
+          "returnStart": "2026-12-24T08:45:00+01:00"
+        }
+      },
+      "status": "CLOSED",
+      "lastUpdated": "2026-12-23T23:00:48.768Z"
+    },
+    {
+      "id": "fac316ef-3349-452c-b69e-775d8cb90d42",
+      "name": "The Arendelle Carollers",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2GS80",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:20:00+01:00",
+          "startTime": "2026-12-24T12:20:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T13:10:00+01:00",
+          "startTime": "2026-12-24T13:10:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T16:00:00+01:00",
+          "startTime": "2026-12-24T16:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T16:45:00+01:00",
+          "startTime": "2026-12-24T16:45:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T17:35:00+01:00",
+          "startTime": "2026-12-24T17:35:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.086Z"
+    },
+    {
+      "id": "fd060f6e-9f6c-4d8b-9730-245dbd6a097a",
+      "name": "Meet Jessie",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2MG18",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T10:30:00+01:00",
+          "startTime": "2026-12-24T10:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:00:00+01:00",
+          "startTime": "2026-12-24T11:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T11:30:00+01:00",
+          "startTime": "2026-12-24T11:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:00:00+01:00",
+          "startTime": "2026-12-24T12:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:30:00+01:00",
+          "startTime": "2026-12-24T12:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:00:00+01:00",
+          "startTime": "2026-12-24T15:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T15:30:00+01:00",
+          "startTime": "2026-12-24T15:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T16:00:00+01:00",
+          "startTime": "2026-12-24T16:00:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.038Z"
+    },
+    {
+      "id": "fd48752c-80dc-4993-aff2-3d6ea33593e4",
+      "name": "Ring in the Season with Elsa and Anna",
+      "entityType": "SHOW",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2GS79",
+      "status": "OPERATING",
+      "showtimes": [
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:00:00+01:00",
+          "startTime": "2026-12-24T12:00:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T12:45:00+01:00",
+          "startTime": "2026-12-24T12:45:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T13:30:00+01:00",
+          "startTime": "2026-12-24T13:30:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T16:25:00+01:00",
+          "startTime": "2026-12-24T16:25:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T17:10:00+01:00",
+          "startTime": "2026-12-24T17:10:00+01:00"
+        },
+        {
+          "type": "Performance Time",
+          "endTime": "2026-12-24T18:05:00+01:00",
+          "startTime": "2026-12-24T18:05:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.121Z"
+    },
+    {
+      "id": "ff2e7d6f-5aaf-47b8-8695-53a66e9fe073",
+      "name": "Avengers Assemble: Flight Force",
+      "entityType": "ATTRACTION",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2AC01",
+      "queue": {
+        "STANDBY": {
+          "waitTime": null
+        },
+        "SINGLE_RIDER": {
+          "waitTime": null
+        },
+        "PAID_RETURN_TIME": {
+          "price": {
+            "amount": 1200,
+            "currency": "EUR",
+            "formatted": "12,00 €"
+          },
+          "state": "AVAILABLE",
+          "returnEnd": "2026-12-24T10:00:00+01:00",
+          "returnStart": "2026-12-24T09:00:00+01:00"
+        }
+      },
+      "status": "CLOSED",
+      "lastUpdated": "2026-12-23T23:00:48.807Z"
+    },
+    {
+      "id": "ff75413f-edee-4f9c-a9e8-0da580d127e2",
+      "name": "The Regal View Restaurant",
+      "entityType": "RESTAURANT",
+      "parkId": "ca888437-ebb4-4d50-aed2-d227f7096968",
+      "externalId": "P2DR00",
+      "status": "CLOSED",
+      "operatingHours": [
+        {
+          "type": "OPERATING",
+          "endTime": "2026-12-24T21:00:00+01:00",
+          "startTime": "2026-12-24T12:00:00+01:00"
+        }
+      ],
+      "lastUpdated": "2026-12-23T23:00:50.597Z"
+    }
+  ]
+}
