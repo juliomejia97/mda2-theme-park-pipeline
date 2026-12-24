@@ -62,7 +62,7 @@ The pipeline follows the five stages from class. See [architecture.md](architect
 
 ### How we work in parallel
 
-Every component talks to the others through fixed **contracts** in [`docs/contracts/`](contracts/): the message format in Kafka, the folders in MinIO, the tables in ClickHouse and the ride map. Real sample data in [`fixtures/`](../fixtures/) follows those contracts. Each ticket can be built and checked with the samples, without waiting for the component before it.
+Every component talks to the others through fixed **contracts** in [`docs/contracts/`](contracts/): the message format in Kafka, the folders in MinIO and the ride map. The ClickHouse tables are designed in ticket B0 from [what they must hold](contracts/clickhouse.md). Real sample data in [`fixtures/`](../fixtures/) follows those contracts. Each ticket can be built and checked with the samples, without waiting for the component before it.
 
 ### Out of scope
 
@@ -97,7 +97,7 @@ Every component talks to the others through fixed **contracts** in [`docs/contra
 | 30 days are too few for a stable 90th percentile per hour | Pool neighbouring hours |
 | A laptop stops and we lose live data | One collector runs on a machine that stays on; history fills gaps a few days later |
 | OSBDET cannot run all services together | Checked in ticket S3; train the model separately from the live run |
-| ClickHouse is not available in OSBDET | Fall back to MariaDB, as in lab 8.2, with the same tables |
+| ClickHouse is not available in OSBDET | Fall back to MariaDB, as in lab 8.2; B0 then designs the tables for MariaDB |
 | We fall behind | Cut in this order: tree model, neighbour-wait input of the model, downtime context. Zones stay. |
 
 ## API facts

@@ -1,3 +1,3 @@
 # SQL
 
-Database scripts beyond the contract in docs/contracts/clickhouse-tables.sql (seed data, views).
+Database scripts. The ClickHouse tables come from ticket B0; see docs/contracts/clickhouse.md.

@@ -26,6 +26,6 @@ Each arrow in the diagram has a written contract, so teams can build their part 
 | --- | --- | --- |
 | NiFi → Kafka → Spark | [kafka-live-message.md](contracts/kafka-live-message.md) | [fixtures/kafka/](../fixtures/kafka/) |
 | NiFi → MinIO → Spark | [minio-layout.md](contracts/minio-layout.md) | [data/backfill/](../data/backfill/), [fixtures/live/](../fixtures/live/) |
-| Spark → ClickHouse → Grafana | [clickhouse-tables.sql](contracts/clickhouse-tables.sql) | rows inserted by each ticket |
+| Spark → ClickHouse → Grafana | [clickhouse.md](contracts/clickhouse.md) (tables designed in ticket B0) | rows inserted by each ticket |
 | Ride map (zones, coordinates) | [ride-zone.md](contracts/ride-zone.md) | [fixtures/rides_zones.csv](../fixtures/rides_zones.csv) |
 | Graph | [graph.md](contracts/graph.md) | built from the ride map |
