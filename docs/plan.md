@@ -1,0 +1,67 @@
+# Plan
+
+We finish on **Friday 15 January**. The official deadline is **24 January 2027** (Blackboard), so we keep a week of margin. Tickets come from [spec.md](spec.md); each one is an issue in the GitHub Project.
+
+## Urgent: collect data now
+
+Without a key the API keeps only the last days of history. Every day we wait, the oldest day is gone. Tickets **S1** (start recording live data) and **S2** (download 30 days with a free key) go first and depend on nothing.
+
+## Timeline
+
+| Dates | Stage | Check-in |
+| --- | --- | --- |
+| 23–24 Dec | Data collection starts, contracts reviewed (S1, S2, C0) | |
+| 26–30 Dec | Ingestion, environment check, ride map, ClickHouse tables, replay tool | 30 Dec |
+| 28 Dec – 4 Jan | History preparation, baseline, streaming windows | 4 Jan |
+| 4–8 Jan | Flags, forecast model, graph, dashboard, alerts | 8 Jan: **no new features after this** |
+| 9–12 Jan | End-to-end test, restart test, demo replay | |
+| 11–15 Jan | Slides, videos, roles PDF, final notebook | 15 Jan: submit |
+
+Holidays (24–26 Dec, 31 Dec – 1 Jan, 6 Jan) are kept light.
+
+## Workstreams
+
+| Workstream | What | Owner |
+| --- | --- | --- |
+| A. Ingestion and storage | NiFi, Kafka, MinIO | to assign |
+| B. Streaming and serving | Spark Structured Streaming, ClickHouse, integration tests | to assign |
+| C. History and forecast | Spark ML | to assign |
+| D. Graph and dashboard | GraphFrames, Grafana, ride map | to assign |
+| R. Report | Slides, videos, roles PDF | everyone, one coordinator |
+
+## Tickets
+
+"Needs" lists the tickets that must be merged first. Almost every ticket only needs C0: it uses the [contracts](contracts/) and [sample data](../fixtures/), not the work of another ticket.
+
+| ID | Ticket | WS | Needs | Due |
+| --- | --- | --- | --- | --- |
+| C0 | Review and approve contracts and sample data | all | none | 24 Dec |
+| S1 | Get a free API key and start recording live data to MinIO | A | none | 24 Dec |
+| S2 | Download 30 days of history and opening hours for both parks | A | none | 24 Dec |
+| S3 | Check that all services run together in OSBDET (ClickHouse included) | B | none | 27 Dec |
+| A1 | NiFi flow: live data every minute, one message per ride, to Kafka | A | C0 | 30 Dec |
+| A2 | NiFi flow: history and opening hours into MinIO | A | C0 | 30 Dec |
+| A3 | Ride map: assign each ride to its park zone | D | C0 | 30 Dec |
+| B1 | Replay tool: send a recorded day into Kafka at a chosen speed | B | C0 | 30 Dec |
+| B2 | ClickHouse tables and a first write from Spark | B | C0 | 30 Dec |
+| B3 | Streaming job: 5-minute averages per ride, updated every minute | B | C0 | 4 Jan |
+| B4 | Streaming flags: congestion, spikes and downtime with duration | B | C0 | 6 Jan |
+| C1 | Turn history into one row per ride per minute (opening hours only) | C | C0 | 2 Jan |
+| C2 | Normal level per ride and hour (90th percentile) | C | C0 | 3 Jan |
+| C3 | Simple-guess baseline error (wait in 30 min = wait now) | C | C0 | 3 Jan |
+| C4 | Train and save the 30-minute forecast model | C | C0 | 8 Jan |
+| C5 | Use the saved model in the streaming job | C+B | B3, C4 | 8 Jan |
+| D1 | Nearby rides graph and queue spill-over during downtime | D | C0 | 8 Jan |
+| D2 | Grafana dashboard: one panel per business question | D | C0 | 6 Jan |
+| D3 | Grafana alerts for spikes and downtime | D | C0 | 8 Jan |
+| E1 | Full park day end to end, measure dashboard delay | B | B3, B4, C5, D2 | 10 Jan |
+| E2 | Stop and restart the streaming job, check it recovers | B | B3 | 11 Jan |
+| E3 | Demo: replay a recorded day through the whole pipeline | B | B1, E1 | 12 Jan |
+| R1 | Slide deck (PDF) | all | none | 14 Jan |
+| R2 | Team video, 10 minutes maximum, all cameras on | all | R1 | 15 Jan |
+| R3 | Individual videos and 1-page roles PDF | each | none | 15 Jan |
+| R4 | Final notebook | C | E1 | 14 Jan |
+
+## If we fall behind
+
+Cut in this order: tree model (keep linear regression), zone view, then graph.
