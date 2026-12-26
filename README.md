@@ -41,8 +41,8 @@ We help the operations team of Disneyland Paris see which rides are congested no
      1. Create the `themepark` bucket in MinIO, if it does not exist.
      2. In **Controller Services**, fill in the MinIO keys in `MiniO Credentials` and enable it.
      3. In `Get History`, add the property `x-api-key` with your own API key, with **Sensitive Value** set to **Yes**.
-     4. Keep `Backfill 30 Days` **disabled**. It is only for downloading past days: update its date list, enable it and use **Run Once**.
-     5. Start the Process Group. Once a day it saves yesterday's history and the opening hours of both parks in `raw/`.
+     4. Keep `Backfill 30 Days History` and `Backfill Schedule` **disabled**. They only download the past: to use one, update its list, enable it, use **Run Once** and disable it again.
+     5. Start the Process Group. Once a day, for both parks, it saves yesterday's history (`raw/history/`) and updates this month's opening hours (`raw/schedule/`, one file per month).
    - **Live data to Kafka:** _ticket A1_.
 5. **Prepare history and train the model:** run the notebooks in [notebooks/](notebooks/). _Tickets C1 to C4_.
 6. **Start the streaming job:** _tickets B3, B4, C5_.

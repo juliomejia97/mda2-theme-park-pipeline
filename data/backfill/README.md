@@ -1,4 +1,10 @@
-# History backfill (ticket S2)
+# Backfill (ticket S2)
+
+## Opening hours
+
+Raw `/schedule` answers, one gzipped file per park and month: `schedule/<park>/<YYYY-MM>.json.gz`. November and December 2026 for both parks, which covers every day of the history below. `OPERATING` is the normal opening time; `EXTRA_HOURS` is the early access before it.
+
+## History
 
 Raw `/history` answers from the ThemeParks.wiki API, one gzipped file per park and day: `history/<park>/<YYYY-MM-DD>.json.gz`.
 
