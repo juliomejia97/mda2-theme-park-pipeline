@@ -36,7 +36,14 @@ We help the operations team of Disneyland Paris see which rides are congested no
 1. **Start OSBDET** and its services: _placeholder, ticket S3_.
 2. **Set the API key:** copy `.env.example` to `.env` and paste the key.
 3. **Create the ClickHouse tables:** run the scripts in [sql/](sql/). _Tables and command: ticket B0 ([what they must hold](docs/contracts/clickhouse.md))_.
-4. **Start ingestion:** import the NiFi flows from [nifi/](nifi/). _Tickets A1, A2_.
+4. **Start ingestion:** import the NiFi flows from [nifi/](nifi/).
+   - **History and opening hours** (ticket A2): import [nifi/themepark_daily_history.json](nifi/themepark_daily_history.json) as a new Process Group. Keys are never exported, so after importing:
+     1. Create the `themepark` bucket in MinIO, if it does not exist.
+     2. In **Controller Services**, fill in the MinIO keys in `MiniO Credentials` and enable it.
+     3. In `Get History`, add the property `x-api-key` with your own API key, with **Sensitive Value** set to **Yes**.
+     4. Keep `Backfill 30 Days` **disabled**. It is only for downloading past days: update its date list, enable it and use **Run Once**.
+     5. Start the Process Group. Once a day it saves yesterday's history and the opening hours of both parks in `raw/`.
+   - **Live data to Kafka:** _ticket A1_.
 5. **Prepare history and train the model:** run the notebooks in [notebooks/](notebooks/). _Tickets C1 to C4_.
 6. **Start the streaming job:** _tickets B3, B4, C5_.
 7. **Open the dashboard:** import [grafana/](grafana/). _Tickets D3, D4_.
