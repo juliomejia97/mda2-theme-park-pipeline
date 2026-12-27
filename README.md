@@ -58,6 +58,7 @@ We help the operations team of Disneyland Paris see which rides are congested no
 docs/            specification, architecture, plan, contracts
 fixtures/        small real samples for building and testing
 data/backfill/   downloaded API history (training data)
+data/live/       live recordings, one file per park and minute
 nifi/            NiFi flow exports
 notebooks/       Spark notebooks (history, model, streaming, graph)
 scripts/         helper scripts (recorder, replay)

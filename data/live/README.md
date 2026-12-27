@@ -1,6 +1,6 @@
 # Live recordings (ticket S1)
 
-Raw `/live` answers from the ThemeParks.wiki API, one gzipped file per park and minute: `<park>/<YYYY-MM-DD>/<HHmmss>.json.gz`. Days and times are UTC. They are copies of `raw/live/` in MinIO, recorded with [nifi/themepark_live.json](../../../nifi/themepark_live.json).
+Raw `/live` answers from the ThemeParks.wiki API, one gzipped file per park and minute: `<park>/<YYYY-MM-DD>/<HHmmss>.json.gz`. Days and times are UTC. They are copies of `raw/live/` in MinIO, recorded with [nifi/themepark_live.json](../../nifi/themepark_live.json).
 
 | Recording (UTC) | Parks | Files per park | Missing minutes |
 | --- | --- | --- | --- |
