@@ -12,7 +12,7 @@ Owner: workstream A (raw) and workstream C (curated, models). Bucket: `themepark
 | `reference/rides_zones.csv` | Ride map, see [ride-zone.md](ride-zone.md) | D1 | B3, B4, C4, D2 |
 | `models/forecast_30min/` | Saved Spark ML `PipelineModel` | C4 | C5 |
 
-`<slug>` is `disneyland-park` or `adventure-world`. Times in file names are UTC.
+`<slug>` is `disneyland-park` or `adventure-world`. Times in `raw/live` file names are UTC. Days and months in `raw/history` and `raw/schedule` are park days, in Paris time. Opening hours inside `raw/schedule` include the Paris offset (`+01:00`), so convert them to UTC when reading.
 
 ## `curated/series_1min` columns
 
