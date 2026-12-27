@@ -6,7 +6,7 @@ Owner: workstream A (raw) and workstream C (curated, models). Bucket: `themepark
 | --- | --- | --- | --- |
 | `raw/live/park=<slug>/date=<YYYY-MM-DD>/<HHmmss>.json` | Raw `/live` answer, one file per poll | S1 recorder, A1 | C1 |
 | `raw/history/park=<slug>/<YYYY-MM-DD>.json` | Raw `/history?date=` answer, one park-day per file | S2, A2 | C1, D2 |
-| `raw/schedule/park=<slug>/<fetch-date>.json` | Raw `/schedule` answer | A2 | C1 |
+| `raw/schedule/park=<slug>/<YYYY-MM>.json` | Raw `/schedule/<YYYY>/<MM>` answer, one park-month per file. The current month is overwritten once a day | S2, A2 | C1 |
 | `curated/series_1min/` | Parquet, one row per ride per minute, park opening hours only | C1 | C2, C3, C4, D2 |
 | `curated/ride_p90/` | Parquet, 90th percentile wait per ride and hour | C2 | B4 |
 | `reference/rides_zones.csv` | Ride map, see [ride-zone.md](ride-zone.md) | D1 | B3, B4, C4, D2 |
