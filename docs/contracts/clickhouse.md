@@ -18,7 +18,7 @@ Until B0 is merged, tickets that write to or read from ClickHouse build and chec
 
 - Same identifiers as the [Kafka message](kafka-live-message.md): `park_slug`, `ride_id`, `ride_name`.
 - A missing wait stays empty (null), never 0.
-- If ticket S3 finds no ClickHouse in OSBDET, B0 designs the same data for MariaDB (lab 8.2).
+- If a laptop cannot reach ClickHouse by 30 December (ticket S6), B0 designs the same data for MariaDB (lab 8.2).
 
 ## When B0 is merged
 

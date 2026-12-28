@@ -1,6 +1,6 @@
 # Contract: nearby rides graph
 
-Owner: workstream D (tickets D1, D2). Uses only data from the API: ride coordinates.
+Owners: Dashboard and story (D1), Data (D2). Uses only data from the API: ride coordinates.
 
 - **Nodes (vertices):** one per ride, from [ride-zone.md](ride-zone.md). Columns: `id` (= `ride_id`), `ride_name`, `park_slug`, `latitude`, `longitude`.
 - **Edges:** one per pair of rides in the same park closer than `MAX_DISTANCE_M`, stored in both directions. Columns: `src`, `dst`, `distance_m` (straight-line distance from coordinates).

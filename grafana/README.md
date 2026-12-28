@@ -1,3 +1,3 @@
 # Grafana
 
-Dashboard and alert exports (JSON). Tickets D2, D3.
+Dashboard and alert exports (JSON). Tickets D3, D4.
