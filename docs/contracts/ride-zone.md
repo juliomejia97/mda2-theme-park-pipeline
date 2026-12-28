@@ -1,6 +1,6 @@
 # Contract: ride map
 
-Owner: workstream D (ticket D1). Readers: streaming (zone view), forecast and downtime context.
+Owner: Dashboard and story (ticket D1). Readers: streaming (zone view), forecast and downtime context.
 
 File: [fixtures/rides_zones.csv](../../fixtures/rides_zones.csv), copied to MinIO `reference/rides_zones.csv`.
 

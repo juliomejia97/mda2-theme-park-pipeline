@@ -1,10 +1,10 @@
 # Theme Park Congestion Pipeline
 
-MDA II group project, IE University. Deadline: 24 January 2027 (internal: 15 January).
+MDA II group project, IE University. Deadline: 24 January 2027 (internal: 14 January).
 
 ## Project description
 
-We help the operations team of Disneyland Paris see which rides are congested now, which are down, which will be congested in 30 minutes, by ride and by park zone. Public waiting times from the [ThemeParks.wiki API](https://api.themeparks.wiki/docs/v1/) flow every minute through NiFi, Kafka, Spark (Structured Streaming, ML and GraphFrames) and ClickHouse into a Grafana dashboard, all in the OSBDET virtual machine.
+We help the operations team of Disneyland Paris see which rides are congested now, which are down, which will be congested in 30 minutes, by ride and by park zone. Public waiting times from the [ThemeParks.wiki API](https://api.themeparks.wiki/docs/v1/) flow every minute through NiFi, Kafka, Spark (Structured Streaming, ML and GraphFrames) and ClickHouse into a Grafana dashboard, in the OSBDET virtual machine, with ClickHouse next to it on the same laptop.
 
 ![Pipeline](docs/img/architecture.png)
 
@@ -14,17 +14,19 @@ We help the operations team of Disneyland Paris see which rides are congested no
 | --- | --- |
 | [Specification](docs/spec.md) | What we build and why, business questions, Definition of Done |
 | [Architecture](docs/architecture.md) | How the pieces fit, one paragraph per stage |
-| [Plan](docs/plan.md) | Timeline, workstreams, ticket list |
+| [Plan](docs/plan.md) | Roles, timeline and gates, ticket list |
+| [Runbook](docs/runbook.md) | What we did in each ticket and how to repeat it |
+| [Video scripts](docs/recording-script.md) | Script cards, individual video and team video |
 | [Contracts](docs/contracts/) | Data formats shared between components |
 | [Sample data](fixtures/README.md) | Real API samples to build and test each ticket |
 
 ## How to take a ticket
 
-1. Open the [Project board](https://github.com/users/juliomejia97/projects/3) and pick a ticket in **Todo** from your workstream. If the issue shows "Blocked", it needs another ticket first.
+1. Open the [Project board](https://github.com/users/juliomejia97/projects/3) and pick a ticket in **Todo** from the view of your [role](docs/plan.md#roles). If the issue shows "Blocked", it needs another ticket first.
 2. Assign it to yourself and move it to **In progress**.
 3. Create a branch from `main`: `<ticket-id>-short-name`, for example `a1-nifi-live-flow`.
 4. Build it using the [contracts](docs/contracts/) and the [sample data](fixtures/).
-5. Open a pull request that says `Closes #<issue number>`, with evidence (screenshot or output). Move the ticket to **Review**.
+5. Open a pull request that says `Closes #<issue number>`, with evidence (screenshot or output). Add your entry to the [runbook](docs/runbook.md). Move the ticket to **Review**.
 6. A teammate reviews and approves. Merge into `main`; the ticket moves to **Done**.
 
 `main` is protected: every change goes through a pull request with one approval. Never commit the API key; put it in `.env` (see `.env.example`).
