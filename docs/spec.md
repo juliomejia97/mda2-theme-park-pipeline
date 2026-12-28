@@ -12,6 +12,8 @@ We build a pipeline that tells the operations team of Disneyland Paris which rid
 
 Park operations teams react to long queues and ride breakdowns after the queues have already grown. Waiting times exist for every ride, but they arrive as a stream of separate snapshots. Nobody turns them into a simple view of where the park is filling up, which rides are down, or what the next half hour looks like.
 
+The problem belongs to two people: the park operations manager and the person responsible for each ride. Example: Between 27 November and 25 December 2026, Big Thunder Mountain was available 89.3% of the time, with 41 stops and almost 40 hours down (preliminary).
+
 ## Business questions
 
 The project succeeds when an operations manager can answer these from one dashboard, with data less than 2 minutes old:
@@ -25,6 +27,25 @@ Success criteria:
 - The dashboard shows new data within 2 minutes of our pipeline receiving it.
 - Alerts for sudden queue increases and ride downtime appear without anyone running a query.
 - The 30-minute forecast is more accurate than the simple guess "the wait in 30 minutes equals the wait now", measured in minutes of error on days the model never saw.
+### Business Context and Indicators per ride
+
+| Indicator | Formula | Available now? | Big Thunder Mountain (preliminary) |
+| --- | --- | --- | --- |
+| Availability | minutes operating ÷ (minutes operating + minutes down) × 100, during opening hours | Yes | 89.3% (27 Nov to 25 Dec) |
+| Queue pressure | minutes with a wait above its normal level ÷ minutes operating with a posted wait × 100 | Yes | 31% (19 to 25 Dec) |
+| Satisfaction | positive answers ÷ all answers × 100 | No, phase 2 | No data |
+
+The normal level is the 90th percentile of the ride's wait for that hour, taken here from the 22 days before 19 December. The wait is the one posted by the park, an estimate in steps of 5 minutes.
+
+### Decisions it supports
+
+- **With 30 minutes of warning:** guide visitors to rides that are close, similar and have shorter queues.
+- **When a ride goes down:** offer the visitors affected a limited number of passes to skip the line at another ride.
+- **Every week:** plan preventive maintenance first for rides with more operating hours and more stops.
+
+### Phase 2 (proposal, not built in this project)
+
+A visitor app with push notifications, free ride photos, coupons for partner parks and a short rating that gives the satisfaction indicator.
 
 ## Definitions
 
