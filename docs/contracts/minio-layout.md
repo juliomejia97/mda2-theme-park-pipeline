@@ -1,6 +1,6 @@
 # Contract: MinIO folders
 
-Owner: workstream A (raw) and workstream C (curated, models). Bucket: `themepark`.
+Owners: Data (raw), Forecast (curated, models). Bucket: `themepark`.
 
 | Path | Content | Written by | Read by |
 | --- | --- | --- | --- |
