@@ -1,6 +1,6 @@
 # Contract: live message in Kafka
 
-Owner: workstream A (ingestion). Readers: workstream B (streaming).
+Owner: Data. Reader: Streaming.
 
 - **Topic:** `themepark.live`
 - **Message key:** `ride_id`
