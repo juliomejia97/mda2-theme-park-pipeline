@@ -14,43 +14,43 @@ Evidence:
 
 ### S1 Live recording
 
-**What I did (one sentence):** Recorded the live answers of both parks in MinIO, one file per park and minute.
+**What I did (one sentence):** Recorded the live data of both parks in MinIO, one file per park every minute.
 
-**How to repeat it:** Follow "Live data to Kafka" in step 4 of the [README](../README.md#how-to-run-the-project). The files appear in `raw/live/`.
+**How to repeat it:** Follow "Live data to Kafka" in step 4 of the README. The files are saved in `raw/live/`.
 
-**Problem and solution:** The Mac went to sleep after one minute without use. Running `caffeinate -dims` in a terminal keeps it awake during a recording. The flow only runs when the laptop is on, so the daily history (A2) covers the other hours.
+**Problem and solution:** The Mac sleeps after one minute without use, and this could stop the recording. Run `caffeinate -dims` in a terminal and leave it open.
 
-**Evidence:** [data/live/](../data/live/README.md) has two recordings, 26 and 27 December, with no missing minutes inside them.
+**Evidence:** `data/live/` has the recordings of 26 and 27 December. No minute is missing inside them.
 
 ### S2 30 days of history
 
-**What I did (one sentence):** Downloaded 29 full days of history for both parks, and the opening hours of November and December.
+**What I did (one sentence):** Downloaded 29 full days of history for both parks, plus the opening hours of November and December.
 
-**How to repeat it:** In the `ThemePark Daily History` flow, write the days in `Backfill 30 Days History`, one line per park and day (`park_slug,park_id,YYYY-MM-DD`). Enable it, use **Run Once** and disable it again.
+**How to repeat it:** In `ThemePark Daily History`, open `Backfill 30 Days History` and write one line per park and day (`park_slug,park_id,YYYY-MM-DD`). Enable it, use **Run Once** and disable it again.
 
-**Problem and solution:** The free key covers 30 days including today, so only 29 full days were available. The repo already had 10 of these files. They were downloaded again, so all 58 come from the same download.
+**Problem and solution:** The 30 days of the free key include today, which is not finished. The team downloaded the 29 full days.
 
-**Evidence:** list of days and file sizes in [data/backfill/README.md](../data/backfill/README.md).
+**Evidence:** list of days and file sizes in `data/backfill/README.md`.
 
 ### A1 Live data to Kafka
 
-**What I did (one sentence):** Built a NiFi flow that sends one message per ride to the Kafka topic `themepark.live` every minute.
+**What I did (one sentence):** Built a NiFi flow that sends one message per ride to Kafka every minute.
 
-**How to repeat it:** Follow "Live data to Kafka" in step 4 of the [README](../README.md#how-to-run-the-project).
+**How to repeat it:** Follow "Live data to Kafka" in step 4 of the README.
 
-**Problem and solution:** NiFi sometimes shows "Unable to communicate with NiFi" when opened from the Mac, because the port of the virtual machine drops connections. NiFi is still running. Reload the page, or open a tunnel with `ssh -N -L 39090:localhost:9090 -p 2222 osbdet@localhost` and go to `http://localhost:39090/nifi`.
+**Problem and solution:** Sometimes the browser shows "Unable to communicate with NiFi", but NiFi is still running. Reload the page. If the error comes back, run `ssh -N -L 39090:localhost:9090 -p 2222 osbdet@localhost` on the Mac and open `http://localhost:39090/nifi`.
 
-**Evidence:** [nifi/themepark_live.json](../nifi/themepark_live.json) and the screenshots in #33. In the test of 27 December, all 3,600 messages matched the files in MinIO.
+**Evidence:** `nifi/themepark_live.json` and the screenshots in #33.
 
 ### A2 Daily history to MinIO
 
-**What I did (one sentence):** Built a NiFi flow that saves yesterday's history and the opening hours of the month, once a day, for both parks.
+**What I did (one sentence):** Built a NiFi flow that saves yesterday's history and the opening hours of the month, once a day.
 
-**How to repeat it:** Follow "History and opening hours" in step 4 of the [README](../README.md#how-to-run-the-project).
+**How to repeat it:** Follow "History and opening hours" in step 4 of the README.
 
-**Problem and solution:** `/schedule` only returns today and the next days, but the history needs the opening hours of past days. The flow uses `/schedule/<YYYY>/<MM>` and saves one file per month. The contract was updated in #32.
+**Problem and solution:** `/schedule` does not return past days, and the history needs their opening hours. The flow now calls `/schedule/<YYYY>/<MM>` and saves one file per month. The contract changed in #32.
 
-**Evidence:** [nifi/themepark_daily_history.json](../nifi/themepark_daily_history.json) and the screenshots in #31.
+**Evidence:** `nifi/themepark_daily_history.json` and the screenshots in #31.
 
 ## Streaming
 

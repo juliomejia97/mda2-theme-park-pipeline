@@ -5,8 +5,8 @@ Cards for the videos, written with the [template](../recording-script.md#script-
 ## S1
 
 - **Ticket:** S1, live recording
-- **Why the business cares:** The team can show how the manager would use the dashboard, even when the parks are closed.
-- **I say:** The live flow saves every API answer in MinIO, one file per park and minute. The flow only runs when the laptop is on. The daily history covers the rest of the time.
+- **Why the business cares:** The demo needs real data from a day with the parks open.
+- **I say:** Every minute, NiFi saves the live data of both parks in MinIO, one file per park. The team will use these files to replay a day in the demo. The flow only runs when the laptop is on, so the other hours come from the daily history.
 - **I show:** `raw/live/` in MinIO
 - **I run:** nothing, the files are already there
 - **Expected result:** one file per minute in each park folder
@@ -16,19 +16,19 @@ Cards for the videos, written with the [template](../recording-script.md#script-
 ## S2
 
 - **Ticket:** S2, 30 days of history
-- **Why the business cares:** One day is not enough to know if a queue is normal.
-- **I say:** The free API key only goes back 30 days, and the oldest day is lost every night. So the team downloaded all the full days at the start of the project. A separate part of the daily flow reads a list of dates and saves one file per park and day.
+- **Why the business cares:** The team needs past days to find the normal wait of each ride.
+- **I say:** The API only gives the last 30 days, so every night one day is lost. The team downloaded 29 full days for each park. The flow reads a list of dates and saves one file per park and day.
 - **I show:** the table of days in `data/backfill/README.md`
 - **I run:** nothing, the files are already there
 - **Expected result:** 29 days for each park, 58 files
-- **Seconds:** 30
+- **Seconds:** 25
 - **If it fails, I show:** the files in `data/backfill/history/`
 
 ## A1
 
 - **Ticket:** A1, live data to Kafka
-- **Why the business cares:** The manager needs to see a queue while it is growing.
-- **I say:** Every minute, NiFi asks the API for both parks, saves the full answer in MinIO and sends one message per ride to Kafka. If a ride has no waiting time, the flow sends null, because zero would mean there is no queue. MinIO and Kafka use the same API call, so the recording and the live data match.
+- **Why the business cares:** With data from the last minute, a manager can send staff to a ride before the queue gets worse.
+- **I say:** Every minute, NiFi gets the live data of both parks. It saves the full answer in MinIO and sends one message per ride to Kafka. Closed rides usually have no waiting time. The flow sends null for them, because zero means there is no queue.
 - **I show:** the `ThemePark Live` flow running, then the messages in Kafka
 - **I run:** Start on `ThemePark Live`, then in a terminal:
   ```
@@ -41,10 +41,10 @@ Cards for the videos, written with the [template](../recording-script.md#script-
 ## A2
 
 - **Ticket:** A2, daily history to MinIO
-- **Why the business cares:** The manager can only call a wait too long after knowing what is normal for that ride.
-- **I say:** Once a day, NiFi saves yesterday's history for both parks and updates the opening hours of the month. With the opening hours, a ride that is closed at night is not counted as a problem. The flow asks for the whole month because the basic API call does not return past days.
+- **Why the business cares:** A 40-minute queue is normal for some rides and a problem for others. The history shows the difference.
+- **I say:** Once a day, NiFi saves yesterday's data for both parks and the opening hours of the month. The opening hours are needed because a ride that is closed at night is not a problem. The flow asks for the full month, so past days are included too.
 - **I show:** the `ThemePark Daily History` flow, then `raw/history/` and `raw/schedule/` in MinIO
 - **I run:** Start on `ThemePark Daily History`
-- **Expected result:** a history file of yesterday for each park, and this month's opening hours updated
+- **Expected result:** yesterday's history file for each park, and this month's opening hours updated
 - **Seconds:** 30
 - **If it fails, I show:** the screenshots in pull request #31
