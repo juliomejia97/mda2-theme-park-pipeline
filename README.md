@@ -45,7 +45,15 @@ We help the operations team of Disneyland Paris see which rides are congested no
      3. In `Get History`, add the property `x-api-key` with your own API key, with **Sensitive Value** set to **Yes**.
      4. Keep `Backfill 30 Days History` and `Backfill Schedule` **disabled**. They only download the past: to use one, update its list, enable it, use **Run Once** and disable it again.
      5. Start the Process Group. Once a day, for both parks, it saves yesterday's history (`raw/history/`) and updates this month's opening hours (`raw/schedule/`, one file per month).
-   - **Live data to Kafka:** _ticket A1_.
+   - **Live data to Kafka** (tickets S1, A1): import [nifi/themepark_live.json](nifi/themepark_live.json) as a new Process Group. MinIO and Kafka must be running. Keys are never exported, so after importing:
+     1. Create the `themepark` bucket in MinIO, if it does not exist.
+     2. In **Controller Services**, fill in the MinIO keys in `MiniO Credentials`. Then enable it and `Kafka Connection`.
+     3. Start the Process Group. Every minute, for both parks, it saves the full answer in MinIO (`raw/live/`) and sends one message per ride to the Kafka topic `themepark.live`. Shows and restaurants stay only in MinIO.
+     4. Check the messages in a terminal in OSBDET (Ctrl+C to stop):
+        ```
+        /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic themepark.live
+        ```
+     5. Stop the Process Group when you finish. After a restart of the virtual machine, start the services again and check that the flow is running.
 5. **Prepare history and train the model:** run the notebooks in [notebooks/](notebooks/). _Tickets C1 to C4_.
 6. **Start the streaming job:** _tickets B3, B4, C5_.
 7. **Open the dashboard:** import [grafana/](grafana/). _Tickets D3, D4_.
@@ -57,6 +65,7 @@ We help the operations team of Disneyland Paris see which rides are congested no
 docs/            specification, architecture, plan, contracts
 fixtures/        small real samples for building and testing
 data/backfill/   downloaded API history (training data)
+data/live/       live recordings, one file per park and minute
 nifi/            NiFi flow exports
 notebooks/       Spark notebooks (history, model, streaming, graph)
 scripts/         helper scripts (recorder, replay)
