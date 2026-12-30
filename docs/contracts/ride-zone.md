@@ -10,8 +10,8 @@ File: [fixtures/rides_zones.csv](../../fixtures/rides_zones.csv), copied to MinI
 | `park_slug` | string | `disneyland-park` or `adventure-world` |
 | `ride_id` | string | ride UUID from the API |
 | `ride_name` | string | name from the API |
-| `zone` | string | group of nearby rides found by the graph (label propagation), named by hand from the park map (for example `Fantasyland`) |
+| `zone` | string | official land of the ride (for example `Fantasyland`): suggested by the graph (label propagation), then checked against the park map; 15 of 51 rides corrected by hand |
 | `latitude` | double | from the API `/children` |
 | `longitude` | double | from the API `/children` |
 
-The file already lists all 51 rides of both parks with coordinates. The `zone` column is empty until ticket D1 fills it.
+The file already lists all 51 rides of both parks with coordinates. Ticket D1 filled the `zone` column for all 51 rides. A new ride needs its zone added by hand.

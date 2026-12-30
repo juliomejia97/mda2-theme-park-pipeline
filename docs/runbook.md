@@ -62,7 +62,15 @@ _No entries yet._
 
 ## Dashboard and story
 
-_No entries yet._
+### D1 Graph and zones
+
+**What I did (one sentence):** Built a graph of nearby rides and gave each of the 51 rides its official park zone.
+
+**How to repeat it:** In OSBDET, open `notebooks/D1-graph-zones.ipynb` and choose **Restart & Run All**. Check: 242 edges, 0 rides without a zone and 15 of 51 rides corrected by hand. Then run `git diff --stat fixtures/rides_zones.csv`. It should print nothing.
+
+**Problem and solution:** Changing the distance from 120 m to 130 m changed the groups, and three rides got the wrong zone. The notebook now corrects them by hand with the park map.
+
+**Evidence:** `docs/img/d1-graph-zones.png` and `fixtures/rides_zones.csv`.
 
 ## Platform
 
