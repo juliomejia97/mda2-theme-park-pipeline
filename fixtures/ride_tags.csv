@@ -1,0 +1,52 @@
+ride_id,ride_name,category_1,category_2,covered
+ff2e7d6f-5aaf-47b8-8695-53a66e9fe073,Avengers Assemble: Flight Force,coaster,thrill,yes
+d944b02c-12ce-4176-ac62-6a936f180b5c,Cars Quatre Roues Rallye,spinning,young kids,no
+449a20d8-9bfd-4b2b-b437-38a279aa8d88,Cars ROAD TRIP,scenic,family,no
+f0d4b531-e291-471b-9527-00410c2bbd65,Crush's Coaster,coaster,thrill,yes
+630e2675-f9fc-4984-ba83-03daf5fc89ed,Frozen Ever After,dark ride,family,yes
+8e229723-51c1-4668-b956-5bc45305acd9,Les Tapis Volants - Flying Carpets Over Agrabah®,spinning,young kids,no
+15bad9c3-8378-4ac5-ab90-2f8d0ee09d26,RC Racer,coaster,thrill,no
+25556e4e-aa6c-41ff-b196-29967362345e,Raiponce Tangled Spin,spinning,family,yes
+73e1c590-ef8f-496c-bf6c-d7e7fde0c7df,Ratatouille : L’Aventure Totalement Toquée de Rémy,dark ride,family,yes
+337bce77-57bd-49c7-83d7-662f16c162ea,Slinky® Dog Zigzag Spin,spinning,young kids,no
+f710814b-232d-4469-aad7-d98b328a15b7,Spider-Man W.E.B. Adventure,dark ride,family,yes
+d2ec9363-a215-4904-b297-b66734ea9a00,The Twilight Zone Tower of Terror,drop,thrill,yes
+a10b25e2-3176-449a-a8a5-4119902887bb,Toy Soldiers Parachute Drop,drop,family,no
+ce87a0fe-c644-475e-abb6-9727e05cebff,"""it's a small world""",dark ride,young kids,yes
+63dfcdab-86c2-4185-99b1-5a353d81bb52,Adventure Isle,walk-through,relaxed,no
+252b9b03-f770-4979-b3b2-f4ffecc3894d,Alice's Curious Labyrinth,walk-through,young kids,no
+3a1cd3f7-9c42-4f9b-90fa-dab7ba113862,"Autopia, presented by Avis",scenic,family,no
+852d957c-382e-4afb-bb74-70c9a79055df,Big Thunder Mountain,coaster,thrill,no
+8ed1472a-4d2e-47f1-b848-353de0bc3670,Blanche-Neige et les Sept Nains®,dark ride,family,yes
+03992704-698d-474b-a721-a5ac3498edb9,Buzz Lightyear Laser Blast,dark ride,family,yes
+7ff5d512-aed5-479a-8b3d-9bd1efb4177b,Casey Jr. – le Petit Train du Cirque,transport,young kids,no
+351af0dc-cd77-45f5-b6c2-a59e871b5a43,Disneyland Railroad Discoveryland Station,transport,relaxed,yes
+0216ad22-bada-4303-9635-d7350a942fbc,Disneyland Railroad Fantasyland Station,transport,relaxed,yes
+53895b6d-d25d-4e08-a489-0c3d47dd183f,Disneyland Railroad Frontierland Depot,transport,relaxed,yes
+a5afa85c-ee58-4f47-8626-fa4057e7d266,Disneyland Railroad Main Street Station,transport,relaxed,yes
+0d9296c0-a76c-4578-b0f9-2ff4b4e385b5,Disneyland Railroad Main Street Station,transport,relaxed,yes
+46406e4a-4a02-4d30-89bc-ef1ed63c1ff9,Dumbo the Flying Elephant,spinning,young kids,no
+03871aa6-a0b5-41ee-8fd3-b2f4b8dccc79,Frontierland Playground,playground,young kids,no
+6bb88973-80d0-45cf-bffe-433f1c551362,Horse-Drawn Streetcars,transport,relaxed,no
+5d0ce227-7ad0-4402-a95b-6cf56f25a8ec,Indiana Jones™ and the Temple of Peril,coaster,thrill,no
+7e426533-7727-47e5-8c8e-0dcd46198e57,La Cabane des Robinson,walk-through,relaxed,no
+38bafc85-cb48-488e-aa68-3e2d01ae6a10,La Galerie de la Belle au Bois Dormant,walk-through,relaxed,yes
+83fa9e7f-4a25-4bee-8e61-4fb8c59cd350,La Tanière du Dragon,walk-through,relaxed,yes
+ced30c44-9b79-45de-a8c9-6347298756c1,Le Carrousel de Lancelot,spinning,young kids,yes
+07782089-5e83-4bee-8a39-735818551844,Le Passage Enchanté d'Aladdin,walk-through,relaxed,yes
+9056906c-0030-4951-be5e-44ac1f273491,"Le Pays des Contes de Fées, presented by Vittel",scenic,young kids,no
+d8d9f62a-9fa3-4aae-a568-4225afc35924,Les Mystères du Nautilus,walk-through,relaxed,yes
+594dabd8-ddc1-4835-aafa-f654e10ed2db,Les Voyages de Pinocchio,dark ride,family,yes
+bcc5567f-f00b-4a7d-8ee6-526cc8d3d5de,Mad Hatter's Tea Cups,spinning,family,yes
+d6c61231-8f9b-40fa-943a-fe1454e185e7,Main Street Vehicles,transport,relaxed,no
+a970c245-4924-48bd-bced-efc14850b116,Mickey’s PhilharMagic,show or simulator,family,yes
+f0525c25-4ea2-49b7-aab5-150b27658fb6,Orbitron®,spinning,family,no
+7c5b2c2d-1082-4e5c-b155-dc492db16e6e,Peter Pan's Flight,dark ride,family,yes
+14f756d6-d6fa-4200-8b41-db84ba294fa6,Phantom Manor,dark ride,family,yes
+76e9e917-fe07-49d5-b604-f65d831210fa,Pirate Galleon,playground,young kids,no
+0d822af0-bf02-47a7-bc29-672d2fa4f7ab,Pirates of the Caribbean,dark ride,family,yes
+2aa73e46-8dcf-4201-b334-db31e6e6ca06,Pirates' Beach,playground,young kids,no
+bcbd2214-0f75-4cae-8cff-087adf621330,Rustler Roundup Shootin' Gallery,game,family,?
+5d10b8b2-7d34-4794-8857-76688e5864bc,Star Tours: The Adventures Continue*,show or simulator,thrill,yes
+ddca340c-7ba1-4f23-89eb-0d3d52c84bda,Star Wars Hyperspace Mountain,coaster,thrill,yes
+323bec06-fef7-4a60-989d-e3fcf9d3db7e,Thunder Mesa Riverboat Landing,scenic,relaxed,?
