@@ -4,6 +4,8 @@ The pipeline follows the five stages from class. Blue lines carry live data ever
 
 ![Pipeline: ThemeParks.wiki to NiFi, Kafka and MinIO, Spark Streaming, Spark ML and GraphFrames, ClickHouse and Grafana](img/architecture.png)
 
+Everything runs inside the OSBDET virtual machine. How to start it: [setup-osbdet.md](setup-osbdet.md).
+
 A dark version is in [img/architecture-dark.png](img/architecture-dark.png). The editable source is [img/architecture.html](img/architecture.html).
 
 ## Stages
@@ -14,9 +16,9 @@ A dark version is in [img/architecture-dark.png](img/architecture-dark.png). The
 
 **3. Storage.** Apache Kafka keeps the live messages in order, so Spark can read them as a stream. MinIO keeps files: raw API answers, the cleaned history, the ride map and the trained model.
 
-**4. Processing.** Spark Structured Streaming reads Kafka, cleans the messages, keeps only rides and adds the zone of each one. Spark ML learns from history how waits evolve and forecasts each ride's wait 30 minutes ahead; the streaming job loads that model and scores every update. GraphFrames connects rides that are close to each other, using the API coordinates: connected groups become the park zones, the neighbours' average wait feeds the forecast, and it shows how nearby queues change when a ride goes down.
+**4. Processing.** Spark Structured Streaming reads Kafka, cleans the messages, keeps only rides and adds the zone of each one. Spark ML learns from history how waits evolve and forecasts each ride's wait 30 minutes ahead; the streaming job loads that model and scores every update. GraphFrames connects rides that are close to each other, using the API coordinates. The positions do not change, so this runs once, in advance. It gives the park zones, which Spark Streaming adds to each reading, and the neighbours of each ride. We use the neighbours to test if their average wait improves the forecast, and to show how nearby queues change when a ride goes down.
 
-**5. Serving.** ClickHouse runs on the laptop, outside the OSBDET virtual machine, and receives one row per ride every minute. It computes the average wait of each ride in 5-minute blocks and flags rides that are congested, spiking or down. Grafana reads those results and shows the operations dashboard, with one panel per business question and alerts for spikes and downtime.
+**5. Serving.** ClickHouse receives one row per ride every minute. It computes the average wait of each ride in 5-minute blocks and flags rides that are congested, spiking or down. Grafana reads those results and shows the operations dashboard, with one panel per business question and alerts for spikes and downtime.
 
 ## Contracts between components
 

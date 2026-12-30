@@ -6,7 +6,7 @@ This is the single design the team implements. Tickets in [plan.md](plan.md) com
 
 ## TL;DR
 
-We build a pipeline that tells the operations team of Disneyland Paris which rides are congested now, which are down, and which will be congested in 30 minutes, by ride and by park zone. It reads public waiting times from the [ThemeParks.wiki API](https://api.themeparks.wiki/docs/v1/) every minute and shows the answers on one Grafana dashboard. It uses the tools from class: NiFi, Kafka, MinIO, Spark Structured Streaming, Spark ML, GraphFrames, ClickHouse and Grafana. Everything runs in OSBDET except ClickHouse, which runs on the same laptop, outside the virtual machine (ticket S6).
+We build a pipeline that tells the operations team of Disneyland Paris which rides are congested now, which are down, and which will be congested in 30 minutes, by ride and by park zone. It reads public waiting times from the [ThemeParks.wiki API](https://api.themeparks.wiki/docs/v1/) every minute and shows the answers on one Grafana dashboard. It uses the tools from class: NiFi, Kafka, MinIO, Spark Structured Streaming, Spark ML, GraphFrames, ClickHouse and Grafana. Everything runs inside the OSBDET virtual machine.
 
 ## Problem
 
@@ -120,7 +120,7 @@ Every component talks to the others through fixed **contracts** in [`docs/contra
 | 30 days are too few for a stable 90th percentile per hour | Pool neighbouring hours |
 | A laptop stops and we lose live data | One collector runs on a machine that stays on; history fills gaps a few days later |
 | OSBDET cannot run all services together | Checked in ticket S3; train the model separately from the live run |
-| A laptop cannot connect the virtual machine to ClickHouse by 30 December | Fall back to MariaDB, as in lab 8.2; B0 then designs the tables for MariaDB |
+| ClickHouse does not run in someone's OSBDET | Follow the [setup guide](setup-osbdet.md). If it still fails, fall back to MariaDB, as in lab 8.2, with a new version of the tables |
 | We fall behind | Cut in this order: tree model, neighbour-wait input of the model, downtime context. Zones stay. |
 
 ## API facts

@@ -4,7 +4,7 @@ Follow these steps to run ClickHouse and Grafana inside OSBDET, with no Docker. 
 
 ## Status
 
-Tested on 30 December 2026 on one Windows laptop, with OSBDET in VirtualBox and ClickHouse 25.12.1. The tables come from pull request #48, which is still open.
+Tested on 30 December 2026 on one Windows laptop, with OSBDET in VirtualBox and ClickHouse 25.12.1.
 
 - [x] Start ClickHouse on a port that does not clash with MinIO
 - [x] Create the tables and views
@@ -42,13 +42,13 @@ clickhouse-client --port 9002 -q "SELECT version()"
 ### 3. Create the tables and views
 
 ```bash
-URL=https://raw.githubusercontent.com/juliomejia97/mda2-theme-park-pipeline/b0-clickhouse-tables/sql
+URL=https://raw.githubusercontent.com/juliomejia97/mda2-theme-park-pipeline/main/sql
 curl -sfL $URL/01_tables.sql | clickhouse-client --port 9002 --multiquery
 curl -sfL $URL/02_views.sql | clickhouse-client --port 9002 --multiquery
 clickhouse-client --port 9002 -q "SHOW TABLES FROM themepark"
 ```
 
-**Expected:** 11 names, from `downtime_context` to `zone_now`. Once #48 is merged, change `b0-clickhouse-tables` to `main` in the first line.
+**Expected:** 11 names, from `downtime_context` to `zone_now`.
 
 ### 4. Load the sample rows (optional, only once)
 
@@ -109,6 +109,14 @@ free -h
 **Expected:** `active` four times and `Status: UP`. To work only on the dashboard, `clickhouse-server` and `grafana-server` are enough.
 
 **Memory:** on a virtual machine with 7.8 GB, 3.3 GB were available with these five services on, and 2.9 GB after starting Spark in a notebook. This was without live data, so the full pipeline still needs a test.
+
+## Start again from zero
+
+This deletes all the tables and their data. Then repeat steps 3 to 5.
+
+```bash
+clickhouse-client --port 9002 --multiquery -q "DROP DATABASE IF EXISTS themepark SYNC; DROP USER IF EXISTS pipeline;"
+```
 
 ## Problems we solved
 

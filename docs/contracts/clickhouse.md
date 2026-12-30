@@ -84,6 +84,6 @@ The ride opened again at 16:21, so `downtimes` shows one stop from 16:14 to 16:2
 - The spike threshold (15 minutes) is provisional. B4 decides it.
 - Before replaying a day that is already loaded, empty the live tables. If not, the averages can count a reading twice:
   ```bash
-  docker exec clickhouse clickhouse-client --multiquery -q "TRUNCATE TABLE themepark.ride_readings; TRUNCATE TABLE themepark.ride_5min; TRUNCATE TABLE themepark.forecast"
+  clickhouse-client --port 9002 --multiquery -q "TRUNCATE TABLE themepark.ride_readings; TRUNCATE TABLE themepark.ride_5min; TRUNCATE TABLE themepark.forecast"
   ```
-- If a laptop cannot reach ClickHouse (S6), MariaDB needs a different version of these scripts.
+- If ClickHouse does not run in someone's OSBDET, MariaDB needs a different version of these scripts.

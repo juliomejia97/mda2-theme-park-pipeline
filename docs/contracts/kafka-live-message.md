@@ -22,5 +22,5 @@ Example: [fixtures/kafka/live_messages_sample.jsonl](../../fixtures/kafka/live_m
 
 Rules:
 
-- Spark uses `ingested_at` as event time for windows and the watermark.
+- `ingested_at` is the event time. ClickHouse uses it to group readings in 5-minute blocks. Spark needs no window or watermark.
 - A ride with no `queue.STANDBY` sends `standby_wait_min: null`. Never send 0 for a missing value.
