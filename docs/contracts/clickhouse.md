@@ -4,11 +4,13 @@ Owner: Platform (B0). Scripts: [`sql/`](../../sql/).
 
 **Spark cleans, ClickHouse calculates, Grafana shows.** Spark writes one row per ride every minute. ClickHouse turns those rows into 5-minute averages, congestion, spikes and stops. Grafana only reads the finished answers.
 
-```
-Kafka -> Spark -> ride_readings -> ride_5min -> ride_now, zone_now     1. What is congested now?
-                        |--------> downtimes                           2. What is down, and for how long?
-         Spark -> forecast ------> forecast_now                        3. What will be congested in 30 minutes?
-```
+![Inside ClickHouse: Spark fills three tables, ClickHouse calculates the 5-minute averages, and Grafana reads the views](../img/clickhouse-flow.png)
+
+- **Blue lines:** the path of the data, from left to right.
+- **Dashed lines:** the comparison with the normal level, which decides if a ride is congested.
+- **Not in the picture:** `downtime_context`, which D2 fills and Grafana reads directly, and `ride_history`, the same data as `ride_now` over time.
+
+The full pipeline is in [architecture.md](../architecture.md). There is a [dark version](../img/clickhouse-flow-dark.png) and an [editable source](../img/clickhouse-flow.html).
 
 ## Which table do I use?
 
