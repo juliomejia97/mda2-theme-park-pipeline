@@ -80,5 +80,8 @@ The ride opened again at 16:21, so `downtimes` shows one stop from 16:14 to 16:2
 - Show the wait only when `status = 'OPERATING'`. A ride that has just stopped keeps its average until the block ends.
 - A spike can stay on for several minutes. D4 sends one alert per spike.
 - The spike threshold (15 minutes) is provisional. B4 decides it.
-- Before replaying a day that is already loaded, empty `ride_readings` and `ride_5min`. If not, the averages can count a reading twice.
+- Before replaying a day that is already loaded, empty the live tables. If not, the averages can count a reading twice:
+  ```bash
+  docker exec clickhouse clickhouse-client --multiquery -q "TRUNCATE TABLE themepark.ride_readings; TRUNCATE TABLE themepark.ride_5min; TRUNCATE TABLE themepark.forecast"
+  ```
 - If a laptop cannot reach ClickHouse (S6), MariaDB needs a different version of these scripts.

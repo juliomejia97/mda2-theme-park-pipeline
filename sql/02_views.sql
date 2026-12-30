@@ -104,6 +104,8 @@ SELECT
            AND f.predicted_wait_min > normal_wait_min, 0) AS will_be_congested,
     f.model_version AS model_version
 FROM (SELECT * FROM forecast FINAL
+      -- when a day is replayed, ignores forecasts from later
+      WHERE issued_at <= (SELECT max(ingested_at) FROM ride_readings)
       ORDER BY target_at DESC LIMIT 1 BY park_slug, ride_id) AS f
 LEFT JOIN (SELECT * FROM normal_level FINAL) AS n
     ON  n.park_slug = f.park_slug AND n.ride_id = f.ride_id
