@@ -59,7 +59,7 @@ Each ticket is an issue on the [Project board](https://github.com/users/juliomej
 | C1 | Turn history into one row per ride per minute (opening hours only) | Forecast | C0 | 28 Dec – 3 Jan |
 | B1 | Replay tool: send a recorded day into Kafka at a chosen speed | Data | C0, A1 | 3 Jan – 4 Jan |
 | S4 | Write the setup guide | Platform | S3, B2 | 3 Jan – 4 Jan |
-| B3 | Streaming job: one clean row per ride and minute, written to ClickHouse | Streaming | C0, B0 | 28 Dec – 4 Jan |
+| B3 | Streaming job: one clean row per ride and minute, written to ClickHouse | Streaming | C0, B0, D1 | 28 Dec – 4 Jan |
 | C2 | Normal level per ride and hour (90th percentile) | Forecast | C0, B0, C1 | 4 Jan – 5 Jan |
 | C3 | Simple-guess baseline error (wait in 30 min = wait now) | Forecast | C0, C1 | 4 Jan – 5 Jan |
 | D3 | Grafana dashboard: one panel per business question | Dashboard and story | C0, B0, D1 | 3 Jan – 6 Jan |
