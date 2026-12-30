@@ -1,6 +1,6 @@
 # SQL
 
-Scripts that create the ClickHouse tables. Run them in this order; the commands are in step 3 of the [README](../README.md#how-to-run-the-project).
+Scripts that create the ClickHouse tables. Run them in this order; the commands are in [setup-osbdet.md](../docs/setup-osbdet.md).
 
 | File | What it does |
 | --- | --- |

@@ -49,7 +49,7 @@ Each ticket is an issue on the [Project board](https://github.com/users/juliomej
 | S2 | Download 30 days of history and opening hours for both parks | Data | none | 26 Dec – 27 Dec |
 | S5 | Make the GitHub repo work for all five | Platform | none | 26 Dec – 27 Dec |
 | S3 | Check that all services run together in OSBDET | Platform | none | 26 Dec – 27 Dec |
-| S6 | Connect the virtual machine to ClickHouse | Platform | S3 | 28 Dec |
+| S6 | Run ClickHouse inside OSBDET, reached by Spark and Grafana | Platform | S3 | 28 Dec |
 | B0 | Design the ClickHouse tables and what Spark or ClickHouse computes | Platform | S3, S6 | 29 Dec |
 | B2 | First write from Spark to ClickHouse | Platform | C0, B0 | 30 Dec |
 | A1 | NiFi flow: live data every minute, one message per ride, to Kafka | Data | C0 | 28 Dec – 30 Dec |
@@ -63,7 +63,7 @@ Each ticket is an issue on the [Project board](https://github.com/users/juliomej
 | C2 | Normal level per ride and hour (90th percentile) | Forecast | C0, B0, C1 | 4 Jan – 5 Jan |
 | C3 | Simple-guess baseline error (wait in 30 min = wait now) | Forecast | C0, C1 | 4 Jan – 5 Jan |
 | D3 | Grafana dashboard: one panel per business question | Dashboard and story | C0, B0, D1 | 3 Jan – 6 Jan |
-| C4 | Train and save the 30-minute forecast model (add neighbours' average wait once D1 is merged) | Forecast | C0, C1, C3 | 6 Jan – 7 Jan |
+| C4 | Train and save the 30-minute forecast model (simple model first) | Forecast | C0, C1, C3 | 6 Jan – 7 Jan |
 | D2 | Downtime context: neighbours' waits before and during a ride's downtime | Data | C0, B0, C1, D1 | 4 Jan – 7 Jan |
 | B4 | Check and tune the flags in ClickHouse: congestion, spikes and downtime | Streaming | C0, B0, B3, C2 | 6 Jan – 7 Jan |
 | C5 | Use the saved model in the streaming job | Streaming | B0, B3, C4 | 7 Jan – 8 Jan |

@@ -4,7 +4,7 @@ MDA II group project, IE University. Deadline: 24 January 2027 (internal: 14 Jan
 
 ## Project description
 
-We help the operations team of Disneyland Paris see which rides are congested now, which are down, which will be congested in 30 minutes, by ride and by park zone. Public waiting times from the [ThemeParks.wiki API](https://api.themeparks.wiki/docs/v1/) flow every minute through NiFi, Kafka, Spark (Structured Streaming, ML and GraphFrames) and ClickHouse into a Grafana dashboard, in the OSBDET virtual machine, with ClickHouse next to it on the same laptop.
+We help the operations team of Disneyland Paris see which rides are congested now, which are down, which will be congested in 30 minutes, by ride and by park zone. Public waiting times from the [ThemeParks.wiki API](https://api.themeparks.wiki/docs/v1/) flow every minute through NiFi, Kafka, Spark (Structured Streaming, ML and GraphFrames) and ClickHouse into a Grafana dashboard. Everything runs inside the OSBDET virtual machine.
 
 ![Pipeline](docs/img/architecture.png)
 
@@ -35,30 +35,9 @@ We help the operations team of Disneyland Paris see which rides are congested no
 
 > To be completed as tickets are merged.
 
-1. **Start OSBDET** and its services: _placeholder, ticket S3_.
+1. **Start OSBDET** and its services: commands in [setup-osbdet.md](docs/setup-osbdet.md#every-time-you-turn-on-osbdet). The first time, do step 3 before you start them all.
 2. **Set the API key:** copy `.env.example` to `.env` and paste the key.
-3. **Create the ClickHouse tables** (ticket B0, on the laptop, with Docker running). What each table holds: [contract](docs/contracts/clickhouse.md).
-   1. In `.env`, set `CLICKHOUSE_PASSWORD` to a password of your choice, without spaces, quotes or `$`.
-   2. From the repo folder, start ClickHouse and wait about 10 seconds. Use the same terminal for the next points:
-      ```bash
-      source .env
-      docker run -d --name clickhouse -p 8123:8123 -v clickhouse_data:/var/lib/clickhouse -e CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1 -e CLICKHOUSE_PASSWORD="$CLICKHOUSE_PASSWORD" clickhouse/clickhouse-server:25.8
-      ```
-   3. Create the tables, the views and the user that Spark and Grafana use:
-      ```bash
-      docker exec -i clickhouse clickhouse-client --multiquery < sql/01_tables.sql
-      docker exec -i clickhouse clickhouse-client --multiquery < sql/02_views.sql
-      docker exec clickhouse clickhouse-client --multiquery -q "CREATE USER pipeline IDENTIFIED BY '$CLICKHOUSE_PASSWORD' SETTINGS deduplicate_blocks_in_dependent_materialized_views = 1; GRANT SELECT, INSERT ON themepark.* TO pipeline;"
-      ```
-   4. Check that there are 11 names (5 tables, 1 materialized view and 5 views):
-      ```bash
-      docker exec clickhouse clickhouse-client -q "SHOW TABLES FROM themepark"
-      ```
-   5. Optional: add the sample rows and see each answer. Big Thunder Mountain appears as congested and Buzz Lightyear as down.
-      ```bash
-      docker exec -i clickhouse clickhouse-client --multiquery --format PrettyCompact < sql/03_sample_rows.sql
-      ```
-   6. To start again from zero, delete everything with `docker rm -f clickhouse && docker volume rm clickhouse_data`, then repeat from point 2.
+3. **Create the ClickHouse tables** (ticket B0): follow [setup-osbdet.md](docs/setup-osbdet.md), steps 1 to 6. ClickHouse runs inside OSBDET, with no Docker. What each table holds: [contract](docs/contracts/clickhouse.md).
 4. **Start ingestion:** import the NiFi flows from [nifi/](nifi/).
    - **History and opening hours** (ticket A2): import [nifi/themepark_daily_history.json](nifi/themepark_daily_history.json) as a new Process Group. Keys are never exported, so after importing:
      1. Create the `themepark` bucket in MinIO, if it does not exist.
