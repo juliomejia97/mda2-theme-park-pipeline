@@ -1,6 +1,6 @@
 # Architecture
 
-The pipeline follows the five stages from class. Blue lines carry live data every minute. Dashed lines run in advance: loading history, training the model and building the graph.
+The pipeline follows the five stages from class. Blue lines carry live data every minute. Dashed lines run in advance: loading history and training the model. GraphFrames has no lines because it is not part of the flow: it runs once and its result is a CSV file.
 
 ![Pipeline: ThemeParks.wiki to NiFi, Kafka and MinIO, Spark Streaming, Spark ML and GraphFrames, ClickHouse and Grafana](img/architecture.png)
 
@@ -16,7 +16,7 @@ A dark version is in [img/architecture-dark.png](img/architecture-dark.png). The
 
 **3. Storage.** Apache Kafka keeps the live messages in order, so Spark can read them as a stream. MinIO keeps files: raw API answers, the cleaned history, the ride map and the trained model.
 
-**4. Processing.** Spark Structured Streaming reads Kafka, cleans the messages, keeps only rides and adds the zone of each one. Spark ML learns from history how waits evolve and forecasts each ride's wait 30 minutes ahead; the streaming job loads that model and scores every update. GraphFrames connects rides that are close to each other, using the API coordinates. The positions do not change, so this runs once, in advance. It gives the park zones, which Spark Streaming adds to each reading, and the neighbours of each ride. We use the neighbours to test if their average wait improves the forecast, and to show how nearby queues change when a ride goes down.
+**4. Processing.** Spark Structured Streaming reads Kafka, cleans the messages, keeps only rides and adds the zone of each one. Spark ML learns from history how waits evolve and forecasts each ride's wait 30 minutes ahead; the streaming job loads that model and scores every update. GraphFrames connects rides that are close to each other, using the API coordinates. The positions do not change, so it runs once and saves the zone of each ride in a CSV file ([rides_zones.csv](../fixtures/rides_zones.csv)). It does not write to ClickHouse or send data to Spark: the jobs that need a zone read the file. The [specification](spec.md#proposed-solution) explains what we use the graph for.
 
 **5. Serving.** ClickHouse receives one row per ride every minute. It computes the average wait of each ride in 5-minute blocks and flags rides that are congested, spiking or down. Grafana reads those results and shows the operations dashboard, with one panel per business question and alerts for spikes and downtime.
 
