@@ -52,11 +52,11 @@ A visitor app with push notifications, free ride photos, coupons for partner par
 | Term | Meaning |
 | --- | --- |
 | Parks | Disneyland Park and Disney Adventure World (Disneyland Paris). Same time zone as us, so live data flows while we work. |
-| Congested ride | Its 5-minute average standby wait is above its own 90th percentile for that hour of the day, and is at least 15 minutes. Without the minimum, a change from 5 to 10 minutes would count as congestion. |
+| Congested ride | Its average standby wait in the current 5-minute block is above its own 90th percentile for that hour of the day, and is at least 15 minutes. Without the minimum, a change from 5 to 10 minutes would count as congestion. |
 | Zone | Group of rides close to each other, found by the graph from the API coordinates (see below). Named by hand from the park map. |
 | Congested zone | Share of the zone's operating rides that are congested. |
 | Down | Status `DOWN` during park opening hours. `CLOSED` and `REFURBISHMENT` are reported separately. A ride closed at night is not an incident. |
-| Spike | A sudden increase of the standby wait within one 5-minute window (threshold set in ticket B4). |
+| Spike | A sudden increase of the standby wait within one 5-minute block (threshold set in ticket B4). |
 | Data age | Time from our ingestion to the dashboard. The API caches its data for 60 seconds, so we do not control the age at the source. |
 
 ## Proposed solution
@@ -67,7 +67,7 @@ The pipeline follows the five stages from class. See [architecture.md](architect
 2. **Ingestion.** NiFi asks the API for live data every minute and sends one message per ride to Kafka. A second flow saves history and park hours to MinIO.
 3. **Storage.** Kafka holds the live stream. MinIO holds raw files, history and the trained model.
 4. **Processing.**
-    - Spark Structured Streaming computes 5-minute averages per ride, updated every minute, and flags congestion, spikes and downtime.
+    - Spark Structured Streaming cleans the live messages, keeps only rides and adds the zone. ClickHouse then computes the 5-minute averages, updated every minute, and flags congestion, spikes and downtime.
     - Spark ML learns from history to forecast each ride's wait 30 minutes ahead. The streaming job loads the saved model and scores every update.
     - GraphFrames links rides that are close to each other, using only the coordinates the API gives. The graph has three uses:
         - **Zones (question 1):** groups of connected rides become the park zones for the dashboard.
@@ -83,7 +83,7 @@ The pipeline follows the five stages from class. See [architecture.md](architect
 
 ### How we work in parallel
 
-Every component talks to the others through fixed **contracts** in [`docs/contracts/`](contracts/): the message format in Kafka, the folders in MinIO and the ride map. The ClickHouse tables are designed in ticket B0 from [what they must hold](contracts/clickhouse.md). Real sample data in [`fixtures/`](../fixtures/) follows those contracts. Each ticket can be built and checked with the samples, without waiting for the component before it.
+Every component talks to the others through fixed **contracts** in [`docs/contracts/`](contracts/): the message format in Kafka, the folders in MinIO and the ride map. The ClickHouse tables are in [their own contract](contracts/clickhouse.md). Real sample data in [`fixtures/`](../fixtures/) follows those contracts. Each ticket can be built and checked with the samples, without waiting for the component before it.
 
 ### Out of scope
 

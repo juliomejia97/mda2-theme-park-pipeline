@@ -66,4 +66,12 @@ _No entries yet._
 
 ## Platform
 
-_No entries yet._
+### B0 ClickHouse tables
+
+**What I did (one sentence):** Designed the ClickHouse tables, so that Spark writes one clean row per ride and minute and ClickHouse calculates the rest.
+
+**How to repeat it:** Follow step 3 of "How to run the project" in the README. Check: 11 names in the list, and the sample rows show Big Thunder Mountain as congested.
+
+**Problem and solution:** When the same batch arrived twice, the averages counted it twice, although the first table had removed the copy. The 5-minute table now has the same protection, and the user `pipeline` has the setting that activates it.
+
+**Evidence:** output in the pull request.

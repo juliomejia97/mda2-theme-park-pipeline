@@ -9,7 +9,7 @@ Each ticket has one role, and each role has one owner. Everyone presents the who
 | Role | Owner | What | Busiest days |
 | --- | --- | --- | --- |
 | Data | [@raissabmpimentel](https://github.com/raissabmpimentel) | Collect the park data, freeze it and replay it | 26–30 Dec, 3–4 Jan, 8–9 Jan |
-| Streaming | [@gerardfernandezdepaco](https://github.com/gerardfernandezdepaco) | Live job: 5-minute averages, flags and forecasts | 6–10 Jan |
+| Streaming | [@gerardfernandezdepaco](https://github.com/gerardfernandezdepaco) | Live job: clean readings, flags and forecasts | 6–10 Jan |
 | Forecast | [@BarbaraZV](https://github.com/BarbaraZV) | Learn what is normal and predict the next 30 minutes | 3–7 Jan, 10–11 Jan |
 | Dashboard and story | [@fernandosoto71984-gif](https://github.com/fernandosoto71984-gif) | Business story, zones, dashboard, slides and team video | 26–27 Dec, 3–8 Jan, 12–13 Jan |
 | Platform (anchor) | [@juliomejia97](https://github.com/juliomejia97) | Repo, ClickHouse, full tests, and help when someone is blocked | 26–30 Dec, 9–12 Jan |
@@ -59,13 +59,13 @@ Each ticket is an issue on the [Project board](https://github.com/users/juliomej
 | C1 | Turn history into one row per ride per minute (opening hours only) | Forecast | C0 | 28 Dec – 3 Jan |
 | B1 | Replay tool: send a recorded day into Kafka at a chosen speed | Data | C0, A1 | 3 Jan – 4 Jan |
 | S4 | Write the setup guide | Platform | S3, B2 | 3 Jan – 4 Jan |
-| B3 | Streaming job: 5-minute averages per ride, updated every minute | Streaming | C0, B0 | 28 Dec – 4 Jan |
+| B3 | Streaming job: one clean row per ride and minute, written to ClickHouse | Streaming | C0, B0 | 28 Dec – 4 Jan |
 | C2 | Normal level per ride and hour (90th percentile) | Forecast | C0, B0, C1 | 4 Jan – 5 Jan |
 | C3 | Simple-guess baseline error (wait in 30 min = wait now) | Forecast | C0, C1 | 4 Jan – 5 Jan |
 | D3 | Grafana dashboard: one panel per business question | Dashboard and story | C0, B0, D1 | 3 Jan – 6 Jan |
 | C4 | Train and save the 30-minute forecast model (add neighbours' average wait once D1 is merged) | Forecast | C0, C1, C3 | 6 Jan – 7 Jan |
 | D2 | Downtime context: neighbours' waits before and during a ride's downtime | Data | C0, B0, C1, D1 | 4 Jan – 7 Jan |
-| B4 | Streaming flags: congestion, spikes and downtime with duration | Streaming | C0, B0, B3, C2 | 6 Jan – 7 Jan |
+| B4 | Check and tune the flags in ClickHouse: congestion, spikes and downtime | Streaming | C0, B0, B3, C2 | 6 Jan – 7 Jan |
 | C5 | Use the saved model in the streaming job | Streaming | B0, B3, C4 | 7 Jan – 8 Jan |
 | D4 | Grafana alerts for spikes and downtime | Dashboard and story | C0, B0, D3 | 7 Jan – 8 Jan |
 | V1 | 3D opening for the team video | Dashboard and story | R0 | 6 Jan – 8 Jan |
