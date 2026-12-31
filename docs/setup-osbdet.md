@@ -1,10 +1,10 @@
-# ClickHouse and Grafana inside OSBDET
+# ClickHouse, Grafana and MinIO inside OSBDET
 
-Follow these steps to run ClickHouse and Grafana inside OSBDET, with no Docker. All commands go in the Jupyter terminal (**New → Terminal**). What each table holds: [ClickHouse contract](contracts/clickhouse.md).
+Follow these steps to run ClickHouse, Grafana and MinIO inside OSBDET, with no Docker. All commands go in the Jupyter terminal (**New → Terminal**). What each table holds: [ClickHouse contract](contracts/clickhouse.md).
 
 ## Status
 
-Tested on 30 December 2026 on one Windows laptop, with OSBDET in VirtualBox and ClickHouse 25.12.1.
+Tested on 30 and 31 December 2026 on one Windows laptop, with OSBDET in VirtualBox and ClickHouse 25.12.1.
 
 - [x] Start ClickHouse on a port that does not clash with MinIO
 - [x] Create the tables and views
@@ -12,6 +12,7 @@ Tested on 30 December 2026 on one Windows laptop, with OSBDET in VirtualBox and 
 - [x] Create the `pipeline` user
 - [x] Connect Grafana to ClickHouse
 - [x] Run every service together (gate G2)
+- [x] Create the MinIO bucket and copy the zones
 - [ ] A teammate repeats this guide on another laptop
 
 ## Set up once
@@ -92,6 +93,29 @@ Open `http://localhost:3000/connections/datasources/new`, choose **ClickHouse** 
 | Password | the one from step 5 |
 
 Click **Save & test**. **Expected:** "Data source is working".
+
+### 7. Create the MinIO bucket and copy the zones
+
+Every OSBDET has its own MinIO, so each teammate does this once. No code is needed.
+
+**The file:** `fixtures/rides_zones.csv`, from the `main` branch of our repo. It has the 51 rides with their zone.
+
+1. Open [the file on GitHub](https://github.com/juliomejia97/mda2-theme-park-pipeline/blob/main/fixtures/rides_zones.csv) and click **Download raw file**. Do not open and save it in Excel, because that can change the format.
+2. Start MinIO if it is off: `sudo systemctl start minio`.
+3. Open `http://localhost:9001` and sign in with your MinIO user and password.
+4. Click **Create Bucket**, write `themepark` and create it.
+5. Open the bucket, click **Create new path** and write `reference`.
+6. Inside `reference`, click **Upload**, then **Upload File**, and choose `rides_zones.csv`.
+
+**Expected:** the bucket shows `themepark/reference/rides_zones.csv`, with a size of 7.7 KiB. The names must be exactly these, because the other tickets read the file from there.
+
+If `rides_zones.csv` changes in the repo, upload it again.
+
+### 8. Import the dashboard
+
+Follow the steps in [grafana/README.md](../grafana/README.md).
+
+**Expected:** the dashboard "Where to act now" shows three cards with a 1.
 
 ## Every time you turn on OSBDET
 

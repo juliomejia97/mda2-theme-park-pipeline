@@ -72,6 +72,16 @@ _No entries yet._
 
 **Evidence:** `docs/img/d1-graph-zones.png` and `fixtures/rides_zones.csv`.
 
+### D3 Dashboard
+
+**What I did (one sentence):** Built the Grafana dashboard "Where to act now", with one table per business question, three summary cards and an overview of all rides.
+
+**How to repeat it:** Follow [grafana/README.md](../grafana/README.md). Check: with the sample rows, the three cards show a 1.
+
+**Problem and solution:** Bars with several color limits in Gradient mode showed all the colors at once, so a ride with 100% availability looked red. Those bars now use Basic mode, which shows one color for the value.
+
+**Evidence:** `docs/img/d3-dashboard.png`. It uses the sample rows; the real data comes with B3, C2 and C5.
+
 ## Platform
 
 ### B0 ClickHouse tables
