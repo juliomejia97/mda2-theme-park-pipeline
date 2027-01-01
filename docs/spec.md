@@ -71,7 +71,7 @@ The pipeline follows the five stages from class. See [architecture.md](architect
     - Spark ML learns from history to forecast each ride's wait 30 minutes ahead. The streaming job loads the saved model and scores every update.
     - GraphFrames links rides that are close to each other, using only the coordinates the API gives. The graph has three uses:
         - **Zones (question 1):** groups of connected rides become the park zones for the dashboard.
-        - **Forecast (question 3):** the average wait of a ride's neighbours is an input of the model.
+        - **Forecast (question 3):** the average wait of a ride's neighbours is an optional input of the model. C4 adds it only if it lowers the error.
         - **Downtime context (question 2):** how the waits of neighbouring rides change when a ride goes down.
 5. **Serving.** Results go to ClickHouse. Grafana reads ClickHouse and shows one panel per business question, plus alerts.
 
