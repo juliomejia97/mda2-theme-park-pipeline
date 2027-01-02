@@ -54,7 +54,15 @@ Evidence:
 
 ## Streaming
 
-_No entries yet._
+### B3 Streaming job
+
+**What I did (one sentence):** Built a Spark job that writes one clean reading per ride and minute, with zone and park_open, to ClickHouse.
+
+**How to repeat it:** Start Kafka, MinIO, ClickHouse and both NiFi flows. Upload `rides_zones.csv` to `reference/` in MinIO. Open `notebooks/B3-window-averages.ipynb` and choose **Restart Kernel and Run All**.
+
+**Problem and solution:** With clickhouse-jdbc 0.6.3, Spark tried to create `ride_readings`, which already existed. Version 0.9.4 solved it.
+
+**Evidence:** screenshots in the pull request.
 
 ## Forecast
 
